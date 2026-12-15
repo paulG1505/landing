@@ -1,6 +1,6 @@
 # CLAUDE.md — landing (aiworks.lat)
 
-> Puntero de la raíz del repo `paulG1505/aiworks-landing`. El detalle de arquitectura, stack y
+> Puntero de la raíz del repo `paulG1505/landing`. El detalle de arquitectura, stack y
 > convenciones de código está en **`frontend/CLAUDE.md`**, que es el que manda para el código.
 > Creado el 2026-10-08.
 
