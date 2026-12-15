@@ -94,7 +94,7 @@ function AskBlock({ slug, businessName, locale, label, placeholder, send }: AskB
           ),
         )}
         {conversation.ended && (
-          <p className="pop m-0 max-w-[320px] self-start font-mono text-[11px] leading-[1.6] tracking-[0.08em] text-[var(--marca-clara)]">
+          <p className="pop m-0 max-w-[320px] self-start font-mono text-xs leading-[1.6] tracking-[0.08em] text-[var(--marca-clara)]">
             {conversation.ended.text}
           </p>
         )}
@@ -162,7 +162,7 @@ export function HomeDemo() {
 
   return (
     <section {...reveal} id="demo" data-tone="dark" className="tone-night screen">
-      <div className="screen-wrap flex flex-col gap-[88px] max-[900px]:gap-12">
+      <div className="screen-wrap flex flex-col gap-20 max-[900px]:gap-12">
         <h2 className="display display-l">
           <span className="w block">{copy.headingA}</span>
           <span className="indent-step w w2 block text-[var(--marca-clara)]">{copy.headingB}</span>
@@ -197,7 +197,7 @@ export function HomeDemo() {
               {shownStage >= 2 && (
                 <p key={`a-${sector}`} className={ASSISTANT_BUBBLE}>
                   {script.answer}{' '}
-                  <span aria-hidden="true" className="font-mono text-[11px] text-marca">
+                  <span aria-hidden="true" className="font-mono text-xs text-marca">
                     ✓✓
                   </span>
                 </p>
@@ -214,7 +214,7 @@ export function HomeDemo() {
               send={copy.send}
             />
 
-            <p className="m-0 font-mono text-[11px] text-hueso-medio">
+            <p className="m-0 font-mono text-xs text-hueso-medio">
               {copy.exampleNote.replace('{name}', demo.businessName)} ·{' '}
               <Link href="/demo" className="text-link text-hueso-medio">
                 {copy.allDemos}
@@ -228,7 +228,7 @@ export function HomeDemo() {
                 <li key={`${sector}-${row.label}`} className="demo-log-row pop">
                   <span className="font-mono text-[13px] text-hueso-medio">{copy.logTimes[index]}</span>
                   <span
-                    className="font-mono text-[11px] uppercase tracking-[0.12em]"
+                    className="font-mono text-xs uppercase tracking-[0.12em]"
                     style={{ color: LOG_KIND_TONE[row.kind] }}
                   >
                     {row.label}

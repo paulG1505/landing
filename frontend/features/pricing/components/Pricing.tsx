@@ -15,7 +15,7 @@ export function Pricing() {
 
   return (
     <section {...reveal} id="precios" data-tone="light" className="screen">
-      <div className="screen-wrap flex flex-col gap-[72px]">
+      <div className="screen-wrap flex flex-col gap-16">
         <h2 className="display heading-h w">
           {heading.before} <span className="text-marca">{heading.highlight}</span>
         </h2>

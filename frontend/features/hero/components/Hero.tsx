@@ -78,7 +78,7 @@ export function Hero() {
                   {hero.chat.time} <span className="text-marca">✓✓</span>
                 </span>
               </p>
-              <p className="mono-label text-[11px] text-tinta-media">{hero.sampleLabel}</p>
+              <p className="mono-label text-xs text-tinta-media">{hero.sampleLabel}</p>
             </div>
           </div>
         </div>
