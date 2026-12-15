@@ -75,7 +75,7 @@ export const DEMO_PAGE_COPY: Record<Locale, DemoPageCopy> = {
     price: 'Instalación USD 169 + IVA (precio de fundador) · planes desde USD 49 + IVA al mes',
     sectorMessageSubject: (business) => `${business} (empresa de ejemplo)`,
     disclaimer: {
-      line: (name) => `Demostración independiente de AIworks. No es un canal oficial de ${name} ni está afiliada a ellos.`,
+      line: (name) => `Demostración independiente de AIworks. No es un canal oficial de ${name} ni está afiliada a ellos. No haga trámites, pagos ni reclamos aquí: use los canales oficiales de ${name}.`,
       toggle: 'Sobre esta demostración',
       sourceBefore: 'AIworks preparó esta demostración por su cuenta, solo con información pública de',
       consultedOn: (date) => `, consultada el ${date}`,
@@ -131,7 +131,7 @@ export const DEMO_PAGE_COPY: Record<Locale, DemoPageCopy> = {
     price: 'Setup USD 169 + VAT (founder price) · plans from USD 49 + VAT per month',
     sectorMessageSubject: (business) => `${business} (example company)`,
     disclaimer: {
-      line: (name) => `Independent AIworks demo. It is not an official channel of ${name} and is not affiliated with them.`,
+      line: (name) => `Independent AIworks demo. It is not an official channel of ${name} and is not affiliated with them. Do not make transactions, payments or complaints here: use the official channels of ${name}.`,
       toggle: 'About this demo',
       sourceBefore: 'AIworks prepared this demo on its own, using only public information from',
       consultedOn: (date) => `, accessed on ${date}`,
