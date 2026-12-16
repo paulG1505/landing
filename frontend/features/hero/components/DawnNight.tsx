@@ -72,7 +72,7 @@ export function DawnNight({ stage, blurPx, lineBStyle }: DawnNightProps) {
                 </span>
               </p>
             )}
-            <p className="mono-label text-[11px] text-hueso-medio">{hero.sampleLabel}</p>
+            <p className="mono-label text-hueso-medio">{hero.sampleLabel}</p>
           </div>
         </div>
       </div>

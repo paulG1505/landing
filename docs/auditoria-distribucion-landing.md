@@ -1,11 +1,11 @@
 # Auditoría de distribución — landing (home)
 
-> 2026-12-15 · **estado: opción B aplicada, sin commit** · rama `feat/landing-distribucion` (desde `master` @ 8c9b1a0) · `/pg-frontend`, profundidad **polish**.
-> **No verificado visualmente:** no hay Playwright ni navegador disponible en esta sesión. Todo lo de abajo sale de leer el código y de `pg frontend auditar`; las medidas marcadas «estimado» no se midieron en pantalla.
+> 2026-12-15 · **estado: aplicada; revisada a ojo en celular y escritorio** · rama `feat/landing-distribucion` (desde `master` @ 8c9b1a0) · `/pg-frontend`, profundidad **polish**.
+> **Sin verificación con herramienta:** no hay Playwright ni navegador disponible en esta sesión. Todo lo de abajo sale de leer el código y de `pg frontend auditar`; las medidas marcadas «estimado» no se midieron en pantalla.
 
 ## Alcance
 
-Pedido de Paul: orden, tamaño y espacio entre secciones, y cómo se lee en el celular.
+Pedido de dirección: orden, tamaño y espacio entre secciones, y cómo se lee en el celular.
 Fuera de alcance (no se tocan): precios, número de WhatsApp, RUC (vive solo en `/privacidad`), páginas legales, colores y tokens de `frontend/app/globals.css`.
 
 ## Pre-flight
@@ -49,7 +49,7 @@ Severidad: Piso / Reflejo / Acabado (ver `signos.md` de la skill).
 | M4 | `.display-l` / `--d-l` mínimo 52 px (`globals.css:28`) | Titulares de `#demo` y `#contacto` a 52 px en 375 px de ancho; no se midió si alguna palabra larga en español desborda | Sin verificar |
 
 ### Orden de secciones
-- No se propone cambio. El orden y los tonos están fijados por el spec `landing-home` y el ADR-001 (aprobado por Paul el 2026-11-27). Reordenar exige cambiar spec, `sitemap`/anclas y las pruebas de `verify-landing.sh`. Si Paul quiere otro orden, es una decisión suya antes de editar.
+- No se propone cambio. El orden y los tonos están fijados por el spec `landing-home` y el ADR-001 (aprobado por dirección el 2026-11-27). Reordenar exige cambiar spec, `sitemap`/anclas y las pruebas de `verify-landing.sh`. Si dirección quiere otro orden, es su decisión antes de editar.
 
 ### Reflejos que se conservan (con razón)
 - `✓✓` (`Hero.tsx:78`, `HomeDemo.tsx:201`) y `↻`: glifos funcionales de la marca (doble check de WhatsApp, el amanecer nace ahí). Se conservan.
@@ -72,7 +72,7 @@ Archivos a tocar: `frontend/app/globals.css`, `frontend/features/hero/components
 
 ## Verificación prevista
 
-`pg frontend contar` debe dar los mismos 16 / 1 / 7; `pg frontend auditar` sin Piso; `npm run build`, `npm test` y `scripts/verify-landing.sh`. Sin navegador, el resultado visual queda **no verificado**: lo ideal es que Katty o Paul lo miren en el celular con `npm run dev -- -H 0.0.0.0` (ver `docs/caminos.md`, 2026-11-27).
+`pg frontend contar` debe dar los mismos 16 / 1 / 7; `pg frontend auditar` sin Piso; `npm run build`, `npm test` y `scripts/verify-landing.sh`. Sin navegador, el resultado visual queda **no verificado**: lo ideal es que el equipo lo mire en el celular con `npm run dev -- -H 0.0.0.0` (ver `docs/caminos.md`, 2026-11-27).
 
 ## Qué falta del cliente
 
@@ -94,7 +94,7 @@ Cambios en `globals.css`, `Hero.tsx`, `HomeDemo.tsx`, `PainPoints.tsx` y `Pricin
 **Auditoría después:** sin Piso; quedan 4 Acabado (`fuera-de-escala-4px`, no son de distribución) y 2 Reflejo conservados (`✓✓`, `↻`).
 **Comprobaciones:** `npm run lint` sin errores; `npm test` 120/120; `npm run build` compila; `scripts/verify-landing.sh` 43 pasan, 0 fallan.
 
-**No verificado visualmente** (sin navegador): que la cifra del precio quepa entre 901 y 1200 px, el hero en un teléfono bajo, desbordes de titulares de 52 px a 375 px y que 128 px entre pantallas se vea bien. Falta mirarlo en el celular.
+**No verificado visualmente** (sin navegador): que la cifra del precio quepa entre 901 y 1200 px, el hero en un teléfono bajo, desbordes de titulares de 52 px a 375 px y que 128 px entre pantallas se vea bien. La revisión a ojo está al final.
 
 Commits propuestos (los hace la persona):
 1. `fix(layout): tighten section spacing and fluid price figure`
