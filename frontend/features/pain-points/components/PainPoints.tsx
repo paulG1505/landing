@@ -15,7 +15,7 @@ export function PainPoints() {
 
   return (
     <section {...reveal} id="servicios" data-tone="light" className="screen border-t border-regla">
-      <div className="screen-wrap flex flex-col gap-[72px]">
+      <div className="screen-wrap flex flex-col gap-16">
         <div className="pain-grid">
           <div className="flex min-w-0 flex-col gap-5">
             <h2 className="display display-m w">{copy.heading}</h2>
