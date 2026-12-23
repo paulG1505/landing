@@ -12,14 +12,18 @@ This project follows **Screaming Architecture** - the folder structure screams w
 ```
 frontend/
 ├── app/                          # Next.js App Router (infraestructura)
-│   ├── layout.tsx               # Layout raíz: fuentes, script del <head> (js + noche del amanecer), footer, chat, destello
-│   ├── page.tsx                 # Inicio: 5 pantallas (hero y el resto con next/dynamic)
-│   ├── como-trabajamos/page.tsx # Las 3 fases + cinta de tecnologías
-│   ├── preguntas/page.tsx       # FAQ + su FAQPage (el único del sitio)
-│   ├── privacidad/page.tsx      # Política de privacidad (LOPDP); único lugar con el RUC
-│   ├── demo/page.tsx            # /demo#<slug> (sin hash: galería)
-│   ├── wa/page.tsx              # Redirección a WhatsApp con el mensaje genérico (`/wa`)
-│   ├── wa/[channel]/page.tsx    # Redirecciones fijas a WhatsApp por canal (`/wa/ig`, `/wa/fb`, `/wa/volante`)
+│   ├── layout.tsx               # Layout raíz: <html>, fuentes, script del <head> (js + noche del amanecer)
+│   ├── not-found.tsx            # 404 sin encabezado ni chat: Next la incluye en todas las rutas
+│   ├── (sitio)/                 # Páginas públicas; el grupo no cambia las direcciones
+│   │   ├── layout.tsx           # Metadata del sitio, encabezado, footer, chat, destello
+│   │   ├── page.tsx             # Inicio: 5 pantallas (hero y el resto con next/dynamic)
+│   │   ├── como-trabajamos/page.tsx # Las 3 fases + cinta de tecnologías
+│   │   ├── preguntas/page.tsx   # FAQ + su FAQPage (el único del sitio)
+│   │   ├── privacidad/page.tsx  # Política de privacidad (LOPDP); único lugar con el RUC
+│   │   ├── demo/page.tsx        # /demo#<slug> (sin hash: galería)
+│   │   ├── wa/page.tsx          # Redirección a WhatsApp con el mensaje genérico (`/wa`)
+│   │   └── wa/[channel]/page.tsx # Redirecciones fijas a WhatsApp por canal (`/wa/ig`, `/wa/fb`, `/wa/volante`)
+│   ├── consola/page.tsx         # Consola privada (noindex, fuera del sitemap, sin layout del sitio)
 │   ├── globals.css              # Tokens v3, tonos por sección, clases del sistema, movimiento
 │   ├── icon.svg / favicon.ico / apple-icon.png
 │   ├── manifest.ts · sitemap.ts
@@ -38,7 +42,8 @@ frontend/
 │   ├── final-cta/               # Pantalla 5: «¿Qué le está costando más?» (#contacto)
 │   ├── how-we-work/             # Página /como-trabajamos
 │   ├── faq/                     # Página /preguntas (acordeón accesible)
-│   └── legal/                   # Página de privacidad
+│   ├── legal/                   # Página de privacidad
+│   └── console/                 # Consola de conversaciones: login de 2 pasos (api, loginRules con tests)
 │
 ├── shared/
 │   ├── components/
@@ -156,7 +161,7 @@ Los tokens y su contraste calculado están comentados al inicio de `app/globals.
 - `/wa` usa el mensaje genérico; `/wa/ig`, `/wa/fb` y `/wa/volante` usan el de su canal.
 - Los canales y sus mensajes viven en `WA_CHANNELS` (`shared/lib/waChannels.ts`). Para agregar uno,
   se agrega ahí y la ruta se genera sola.
-- Un canal que no existe da 404 (`dynamicParams = false` en `app/wa/[channel]/page.tsx`).
+- Un canal que no existe da 404 (`dynamicParams = false` en `app/(sitio)/wa/[channel]/page.tsx`).
 - Las páginas llevan `noindex` y no están en `app/sitemap.ts`: no deben aparecer en buscadores.
 - Las pruebas del enlace están en `shared/lib/waChannels.test.ts`.
 
