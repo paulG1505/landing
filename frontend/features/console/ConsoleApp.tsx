@@ -1,59 +1,130 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Wordmark } from '@/shared/components/ui/Wordmark';
-import { signOut } from './api';
+import { fetchSummary, signOut } from './api';
+import { currentMonth } from './format';
+import { Inbox } from './Inbox';
 import { LoginForm } from './LoginForm';
+import { QUIET_BUTTON } from './LoadStatus';
+import { Summary } from './Summary';
 
 type Placement = 'checking' | 'framed' | 'top';
+type Session = 'checking' | 'open' | 'justSignedIn' | 'closed' | 'expired';
+type View = 'summary' | 'inbox';
 
 const subscribe = () => () => {};
 const readPlacement = (): Placement => (window.top === window.self ? 'top' : 'framed');
 // The exported HTML must not carry the login: a frame without scripts would show it.
 const readServerPlacement = (): Placement => 'checking';
 
-function OpenSession({ onSignedOut }: { onSignedOut: () => void }) {
-  const [failed, setFailed] = useState(false);
+const VIEWS: { view: View; label: string }[] = [
+  { view: 'summary', label: 'Resumen' },
+  { view: 'inbox', label: 'Bandeja' },
+];
+
+interface OpenSessionProps {
+  justSignedIn: boolean;
+  onSignedOut: () => void;
+  onExpired: () => void;
+}
+
+function OpenSession({ justSignedIn, onSignedOut, onExpired }: OpenSessionProps) {
+  const [focusHeading, setFocusHeading] = useState(justSignedIn);
+  const [view, setView] = useState<View>('summary');
+  const [signOutFailed, setSignOutFailed] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const leavingNow = useRef(false);
 
   async function leave() {
-    setFailed(false);
-    if (await signOut()) onSignedOut();
-    else setFailed(true);
+    if (leavingNow.current) return;
+    leavingNow.current = true;
+    setLeaving(true);
+    setSignOutFailed(false);
+    if (await signOut()) return onSignedOut();
+    leavingNow.current = false;
+    setLeaving(false);
+    setSignOutFailed(true);
   }
 
   return (
     <>
-      <header className="flex min-h-16 items-center justify-between border-b border-[var(--regla)] px-5">
-        <Wordmark />
-        <button type="button" className="link inline-flex min-h-11 items-center text-[15px]" onClick={leave}>
-          Salir
+      <header className="flex min-h-16 items-center gap-5 border-b border-[var(--regla)] px-5">
+        <Wordmark className="mr-auto text-[20px] sm:text-[24px]" />
+        <nav aria-label="Consola" className="flex gap-4 sm:gap-6">
+          {VIEWS.map(({ view: value, label }) => (
+            <button
+              key={value}
+              type="button"
+              aria-current={view === value ? 'page' : undefined}
+              className="min-h-11 border-b-2 border-transparent text-[15px] aria-[current]:border-[var(--marca)] aria-[current]:font-medium"
+              onClick={() => {
+                setFocusHeading(false);
+                setView(value);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+        <button type="button" aria-disabled={leaving} className={`${QUIET_BUTTON} justify-end`} onClick={leave}>
+          {leaving ? 'Saliendo…' : 'Salir'}
         </button>
       </header>
-      <div className="px-5 py-8">
-        <h1 className="text-[32px] leading-tight">Consola</h1>
-        <p className="mt-3">Entraste correctamente.</p>
-        <p role="alert" className="mt-3 font-medium">
-          {failed && 'No se pudo cerrar la sesión. Prueba de nuevo'}
+      {signOutFailed && (
+        <p role="alert" className="border-b border-[var(--regla)] px-5 py-3 font-medium">
+          No se pudo cerrar la sesión. Prueba de nuevo
         </p>
-      </div>
+      )}
+      {view === 'summary' ? (
+        <Summary focusHeading={focusHeading} onExpired={onExpired} />
+      ) : (
+        <Inbox onExpired={onExpired} />
+      )}
     </>
   );
 }
 
+function ConsoleSession() {
+  const [session, setSession] = useState<Session>('checking');
+  const expire = useCallback(() => setSession('expired'), []);
+
+  // The session cookie is not readable from the page, so only the API can tell if it is alive.
+  useEffect(() => {
+    let stale = false;
+    fetchSummary(currentMonth(new Date())).then((result) => {
+      if (!stale) setSession(!result.ok && result.reason === 'expired' ? 'closed' : 'open');
+    });
+    return () => {
+      stale = true;
+    };
+  }, []);
+
+  if (session === 'checking') return <Checking />;
+  if (session === 'open' || session === 'justSignedIn') {
+    return (
+      <OpenSession
+        justSignedIn={session === 'justSignedIn'}
+        onSignedOut={() => setSession('closed')}
+        onExpired={expire}
+      />
+    );
+  }
+  return (
+    <LoginForm
+      notice={session === 'expired' ? 'Tu sesión venció' : null}
+      onSignedIn={() => setSession('justSignedIn')}
+    />
+  );
+}
+
+function Checking() {
+  return <p className="px-5 py-12 text-[var(--tinta-media)]">Comprobando…</p>;
+}
+
 export function ConsoleApp() {
   const placement = useSyncExternalStore(subscribe, readPlacement, readServerPlacement);
-  const [signedIn, setSignedIn] = useState(false);
 
   if (placement === 'framed') return null;
-  return (
-    <main id="main">
-      {placement === 'checking' && <p className="px-5 py-12 text-[var(--tinta-media)]">Comprobando…</p>}
-      {placement === 'top' &&
-        (signedIn ? (
-          <OpenSession onSignedOut={() => setSignedIn(false)} />
-        ) : (
-          <LoginForm onSignedIn={() => setSignedIn(true)} />
-        ))}
-    </main>
-  );
+  return <main id="main">{placement === 'checking' ? <Checking /> : <ConsoleSession />}</main>;
 }

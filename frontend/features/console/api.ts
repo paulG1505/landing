@@ -9,17 +9,24 @@ export type LoginFailure =
 export type PasswordResult = { ok: true; challenge: string } | LoginFailure;
 export type CodeResult = { ok: true } | LoginFailure;
 
-async function post(path: string, body?: unknown): Promise<Response | null> {
+interface Reply {
+  ok: boolean;
+  status: number;
+  headers: Headers;
+  body: unknown;
+}
+
+async function request(path: string, init: RequestInit): Promise<Reply | null> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    return await fetch(`${API_URL}/consola${path}`, {
-      method: 'POST',
+    const response = await fetch(`${API_URL}/consola${path}`, {
+      ...init,
       credentials: 'include',
-      headers: { 'Content-Type': 'application/json', 'X-Consola': '1' },
-      body: body === undefined ? undefined : JSON.stringify(body),
       signal: controller.signal,
     });
+    const { ok, status, headers } = response;
+    return { ok, status, headers, body: await response.json().catch(() => null) };
   } catch {
     return null;
   } finally {
@@ -27,13 +34,21 @@ async function post(path: string, body?: unknown): Promise<Response | null> {
   }
 }
 
-function waitMinutes(response: Response): number | null {
+function post(path: string, body?: unknown): Promise<Reply | null> {
+  return request(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Consola': '1' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+}
+
+function waitMinutes(response: Reply): number | null {
   const header = response.headers.get('Retry-After');
   if (!header || !/^\d+$/.test(header)) return null;
   return Math.max(1, Math.ceil(Number(header) / 60));
 }
 
-function readFailure(response: Response | null): LoginFailure {
+function readFailure(response: Reply | null): LoginFailure {
   if (!response) return { ok: false, reason: 'network' };
   if (response.status === 401) return { ok: false, reason: 'rejected' };
   if (response.status === 429) return { ok: false, reason: 'wait', minutes: waitMinutes(response) };
@@ -44,7 +59,7 @@ function readFailure(response: Response | null): LoginFailure {
 export async function sendPassword(username: string, password: string): Promise<PasswordResult> {
   const response = await post('/login', { usuario: username, clave: password });
   if (!response?.ok) return readFailure(response);
-  const body = (await response.json().catch(() => null)) as { desafio?: unknown } | null;
+  const body = response.body as { desafio?: unknown } | null;
   return typeof body?.desafio === 'string' && body.desafio
     ? { ok: true, challenge: body.desafio }
     : { ok: false, reason: 'error' };
@@ -58,4 +73,123 @@ export async function sendCode(challenge: string, code: string): Promise<CodeRes
 export async function signOut(): Promise<boolean> {
   const response = await post('/salir');
   return response !== null && (response.ok || response.status === 401);
+}
+
+export type Channel = 'web' | 'whatsapp';
+export type Speaker = 'cliente' | 'karen' | 'persona';
+
+export interface MonthSummary {
+  web: number;
+  whatsapp: number;
+  leads: number;
+  handledByPerson: number;
+  costUsd: number;
+}
+
+interface ConversationHeader {
+  id: number;
+  channel: Channel;
+  contact: string;
+  company: string | null;
+  jobTitle: string | null;
+}
+
+export interface InboxItem extends ConversationHeader {
+  updatedAt: string;
+  preview: string;
+}
+
+export interface InboxPage {
+  conversations: InboxItem[];
+  next: string | null;
+}
+
+export interface ConversationDetail extends ConversationHeader {
+  handledByPerson: boolean;
+  createdAt: string;
+  messages: { speaker: Speaker; text: string; time: string | null }[];
+}
+
+export type LoadResult<T> = { ok: true; data: T } | { ok: false; reason: 'expired' | 'missing' | 'failed' };
+
+interface WireHeader {
+  id: number;
+  canal: Channel;
+  contacto: string;
+  empresa: string | null;
+  cargo: string | null;
+}
+
+interface WireSummary {
+  web: number;
+  whatsapp: number;
+  leads: number;
+  atendidas_humano: number;
+  costo_usd: number;
+}
+
+interface WireInbox {
+  conversaciones: (WireHeader & { actualizada: string; vista_previa: string })[];
+  siguiente: string | null;
+}
+
+interface WireConversation extends WireHeader {
+  atendida_humano: boolean;
+  creada: string;
+  mensajes: { quien: Speaker; texto: string; hora: string | null }[];
+}
+
+async function load<Wire, T>(path: string, read: (body: Wire) => T): Promise<LoadResult<T>> {
+  const response = await request(path, { method: 'GET' });
+  if (response?.status === 401) return { ok: false, reason: 'expired' };
+  if (response?.status === 404) return { ok: false, reason: 'missing' };
+  if (!response?.ok) return { ok: false, reason: 'failed' };
+  try {
+    return { ok: true, data: read(response.body as Wire) };
+  } catch {
+    return { ok: false, reason: 'failed' };
+  }
+}
+
+function readHeader(wire: WireHeader): ConversationHeader {
+  return {
+    id: wire.id,
+    channel: wire.canal,
+    contact: wire.contacto,
+    company: wire.empresa,
+    jobTitle: wire.cargo,
+  };
+}
+
+export function fetchSummary(month: string): Promise<LoadResult<MonthSummary>> {
+  return load(`/resumen?mes=${month}`, (wire: WireSummary) => ({
+    web: wire.web,
+    whatsapp: wire.whatsapp,
+    leads: wire.leads,
+    handledByPerson: wire.atendidas_humano,
+    costUsd: wire.costo_usd,
+  }));
+}
+
+export function fetchInbox(channel: Channel | null, before: string | null): Promise<LoadResult<InboxPage>> {
+  const query = new URLSearchParams();
+  if (channel) query.set('canal', channel);
+  if (before) query.set('antes', before);
+  return load(`/conversaciones${query.size ? `?${query}` : ''}`, (wire: WireInbox) => ({
+    conversations: wire.conversaciones.map((item) => ({
+      ...readHeader(item),
+      updatedAt: item.actualizada,
+      preview: item.vista_previa,
+    })),
+    next: wire.siguiente,
+  }));
+}
+
+export function fetchConversation(id: number): Promise<LoadResult<ConversationDetail>> {
+  return load(`/conversaciones/${id}`, (wire: WireConversation) => ({
+    ...readHeader(wire),
+    handledByPerson: wire.atendida_humano,
+    createdAt: wire.creada,
+    messages: wire.mensajes.map(({ quien, texto, hora }) => ({ speaker: quien, text: texto, time: hora })),
+  }));
 }

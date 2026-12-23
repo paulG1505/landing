@@ -3,11 +3,11 @@
 import { useRef, useState, type ComponentProps, type FormEvent, type ReactNode } from 'react';
 import { Wordmark } from '@/shared/components/ui/Wordmark';
 import { sendCode, sendPassword } from './api';
+import { QUIET_BUTTON } from './LoadStatus';
 import { CODE_LENGTH, challengeIsSpent, cleanCode, failureMessage } from './loginRules';
 
 const FIELD =
   'block min-h-12 w-full rounded-[4px] border border-[var(--tinta-media)] bg-white px-3 text-[17px] text-[var(--tinta)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--marca)]';
-const QUIET_BUTTON = 'link inline-flex min-h-11 items-center text-[15px]';
 
 interface FieldProps extends ComponentProps<'input'> {
   id: string;
@@ -27,14 +27,14 @@ function Field({ id, label, action, className = '', ...input }: FieldProps) {
   );
 }
 
-function SubmitButton({ busy, children }: { busy: boolean; children: string }) {
+function SubmitButton({ busy, busyLabel, children }: { busy: boolean; busyLabel: string; children: string }) {
   return (
     <button
       type="submit"
       aria-disabled={busy}
       className="action action-primary mt-6 w-full aria-disabled:cursor-default aria-disabled:opacity-70"
     >
-      {children}
+      {busy ? busyLabel : children}
     </button>
   );
 }
@@ -53,13 +53,18 @@ interface Challenge {
   rejectedCodes: number;
 }
 
-export function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
+interface LoginFormProps {
+  notice: string | null;
+  onSignedIn: () => void;
+}
+
+export function LoginForm({ notice, onSignedIn }: LoginFormProps) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [code, setCode] = useState('');
   const [challenge, setChallenge] = useState<Challenge | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(notice);
   const [busy, setBusy] = useState(false);
   const sending = useRef(false);
   const codeInput = useRef<HTMLInputElement>(null);
@@ -110,7 +115,7 @@ export function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
         <form key="code" onSubmit={(event) => submit(event, () => submitCode(challenge))}>
           <h1 className="mt-2 mb-6 text-[32px] leading-tight">Código de 6 dígitos</h1>
           <Field
-            id="codigo"
+            id="code"
             label="Código"
             ref={codeInput}
             value={code}
@@ -119,14 +124,14 @@ export function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
             inputMode="numeric"
             pattern={`[0-9]{${CODE_LENGTH}}`}
             title="Escribe los 6 dígitos"
-            aria-describedby="codigo-ayuda"
+            aria-describedby="code-help"
             autoFocus
             className="tabular text-[24px] tracking-[0.3em]"
           />
-          <p id="codigo-ayuda" className="mt-2 text-[15px] text-[var(--tinta-media)]">
+          <p id="code-help" className="mt-2 text-[15px] text-[var(--tinta-media)]">
             Míralo en tu app de códigos.
           </p>
-          <SubmitButton busy={busy}>Entrar</SubmitButton>
+          <SubmitButton busy={busy} busyLabel="Entrando…">Entrar</SubmitButton>
           <button type="button" className={`${QUIET_BUTTON} mt-2`} onClick={() => !busy && backToPassword(null)}>
             Volver
           </button>
@@ -136,7 +141,7 @@ export function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
         <form key="password" onSubmit={(event) => submit(event, submitPassword)}>
           <h1 className="mt-2 mb-6 text-[32px] leading-tight">Consola</h1>
           <Field
-            id="usuario"
+            id="username"
             label="Usuario"
             value={username}
             onChange={(event) => setUsername(event.target.value)}
@@ -148,7 +153,7 @@ export function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
           />
           <div className="mt-3">
             <Field
-              id="clave"
+              id="password"
               label="Contraseña"
               type={passwordVisible ? 'text' : 'password'}
               value={password}
@@ -161,7 +166,7 @@ export function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
               action={
                 <button
                   type="button"
-                  className={QUIET_BUTTON}
+                  className={`${QUIET_BUTTON} justify-end`}
                   aria-label={passwordVisible ? 'Ocultar contraseña' : 'Ver contraseña'}
                   onClick={() => setPasswordVisible((visible) => !visible)}
                 >
@@ -170,7 +175,7 @@ export function LoginForm({ onSignedIn }: { onSignedIn: () => void }) {
               }
             />
           </div>
-          <SubmitButton busy={busy}>Continuar</SubmitButton>
+          <SubmitButton busy={busy} busyLabel="Comprobando…">Continuar</SubmitButton>
           <ErrorMessage>{error}</ErrorMessage>
         </form>
       )}
