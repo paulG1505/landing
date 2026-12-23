@@ -5,7 +5,7 @@ export const dynamic = 'force-static';
 
 // Anchors must match the section ids the home renders; update lastModified to the PR date.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date('2026-11-27');
+  const lastModified = new Date('2026-12-23');
 
   return [
     { url: SITE_URL, lastModified, changeFrequency: 'monthly', priority: 1.0 },

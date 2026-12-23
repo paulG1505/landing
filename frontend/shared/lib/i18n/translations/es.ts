@@ -237,7 +237,7 @@ export const es = {
           title: "Qué datos recibimos",
           paragraphs: [
             "Este sitio tiene un asistente de chat. Si usted lo usa, guardamos la conversación y la borramos 30 días después de su última actividad. Durante ese tiempo, personas autorizadas del equipo de AIworks pueden leerla para dar seguimiento a su consulta y mejorar las respuestas. No guardamos su dirección IP en claro: solo una huella que cambia cada día y que sirve para limitar abusos.",
-            "Si usted pide una llamada, la empresa y el cargo que indique pasan a nuestro registro comercial. Si además deja su número de teléfono en el chat, lo guardamos en ese registro para contactarle y lo borramos a los 90 días. También recibimos su número si nos escribe por WhatsApp. Por correo recibimos lo que decida enviarnos: su dirección y el contenido de su mensaje.",
+            "Si usted pide una llamada, la empresa y el cargo que indique pasan a nuestro registro comercial. Si además deja su número de teléfono en el chat, lo guardamos en ese registro para contactarle y lo borramos a los 90 días de haberlo creado. También recibimos su número si nos escribe por WhatsApp. El equipo autorizado de AIworks también puede leer las conversaciones de WhatsApp con el asistente. Por correo recibimos lo que decida enviarnos: su dirección y el contenido de su mensaje.",
             "El sitio no usa cookies de seguimiento ni herramientas de analítica. Su navegador guarda el idioma que eligió y, mientras la pestaña esté abierta, un identificador de la sesión del chat, si ya cerró el aviso del asistente y si ya vio la animación de inicio. Nada de eso sirve para identificarle.",
           ],
         },
@@ -245,7 +245,7 @@ export const es = {
           title: "Citas en las demostraciones",
           paragraphs: [
             "Algunas demostraciones de este sitio permiten reservar, cambiar y cancelar una cita de prueba. En ellas el asistente le pide solo su nombre y un teléfono de contacto; no le pide síntomas, cédula ni datos médicos, y le sugerimos usar datos inventados.",
-            "Esos datos, junto con el servicio, la fecha y la hora, se guardan en un calendario de AIworks en Google (Google LLC, en Estados Unidos) y en nuestro servidor, y se borran todas las noches. Una demostración no genera ninguna cita real ni se comunica a ninguna clínica.",
+            "Esos datos, junto con el servicio, la fecha y la hora, se guardan en un calendario de AIworks en Google (Google LLC, en Estados Unidos) y en nuestro servidor, y se borran todas las noches. La conversación con el asistente de la demostración, donde usted escribió esos datos, se borra 30 días después de su última actividad. Una demostración no genera ninguna cita real ni se comunica a ninguna clínica.",
           ],
         },
         {
@@ -258,7 +258,7 @@ export const es = {
         {
           title: "Dónde se guardan y por cuánto tiempo",
           paragraphs: [
-            "Los mensajes quedan en los servicios que usted eligió para escribirnos (WhatsApp de Meta o nuestro proveedor de correo), que pueden procesar datos fuera del Ecuador. Los mensajes del chat los procesa nuestro proveedor de inteligencia artificial (Anthropic, en Estados Unidos) y el registro comercial vive en Notion; ninguno usa sus datos para otros fines. La conversación del chat de este sitio se borra en el plazo indicado arriba. Los mensajes de WhatsApp y de correo los conservamos mientras dure la relación comercial o hasta que usted pida su eliminación.",
+            "Los mensajes quedan en los servicios que usted eligió para escribirnos (WhatsApp de Meta o nuestro proveedor de correo), que pueden procesar datos fuera del Ecuador. Los mensajes del chat los procesa nuestro proveedor de inteligencia artificial (Anthropic, en Estados Unidos) y el registro comercial vive en Notion; ninguno usa sus datos para otros fines. La empresa y el cargo del registro comercial los conservamos mientras dure la relación comercial o hasta que usted pida su eliminación. La conversación del chat de este sitio se borra en el plazo indicado arriba. Los mensajes de WhatsApp y de correo los conservamos mientras dure la relación comercial o hasta que usted pida su eliminación.",
           ],
         },
         {
