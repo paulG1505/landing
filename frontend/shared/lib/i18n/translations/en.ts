@@ -219,6 +219,10 @@ export const en = {
     privacy: "Privacy",
     copyright: "© 2026 AIworks",
   },
+  notFound: {
+    title: "This page does not exist",
+    home: "Go to the home page",
+  },
   legal: {
     back: "Back to home",
     privacy: {

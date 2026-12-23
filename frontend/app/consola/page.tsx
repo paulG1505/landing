@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ConsoleApp } from '@/features/console/ConsoleApp';
 
 export const metadata: Metadata = {
-  title: 'Consola',
+  title: 'Consola | AIworks',
   robots: { index: false, follow: false },
 };
 

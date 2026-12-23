@@ -2,6 +2,8 @@ import type { LoginFailure } from './api.ts';
 
 export const CODE_LENGTH = 6;
 
+export type LoginStep = 'password' | 'code';
+
 const MAX_REJECTED_CODES = 3;
 const CHALLENGE_LIFETIME_MS = 5 * 60_000;
 
@@ -14,10 +16,10 @@ export function challengeIsSpent(rejectedCodes: number, ageMs: number): boolean 
   return rejectedCodes >= MAX_REJECTED_CODES || ageMs >= CHALLENGE_LIFETIME_MS;
 }
 
-export function failureMessage(failure: LoginFailure): string {
+export function failureMessage(failure: LoginFailure, step: LoginStep): string {
   switch (failure.reason) {
     case 'rejected':
-      return 'Usuario, contraseña o código incorrectos';
+      return step === 'password' ? 'Usuario o contraseña incorrectos' : 'Usuario, contraseña o código incorrectos';
     case 'wait':
       if (failure.minutes === null) return 'Demasiados intentos. Prueba más tarde';
       return `Demasiados intentos. Prueba en ${failure.minutes} ${failure.minutes === 1 ? 'minuto' : 'minutos'}`;

@@ -43,11 +43,11 @@ frontend/
 │   ├── how-we-work/             # Página /como-trabajamos
 │   ├── faq/                     # Página /preguntas (acordeón accesible)
 │   ├── legal/                   # Página de privacidad
-│   └── console/                 # Consola de conversaciones: login de 2 pasos (api, loginRules con tests)
+│   └── console/                 # Consola de conversaciones: login de 2 pasos, resumen y bandeja (api, loginRules y format con tests)
 │
 ├── shared/
 │   ├── components/
-│   │   ├── ui/                 # Container, Wordmark, WhatsAppLogo, WaRedirect, flash/ (ClickFlash, flashPlan, flashBus), chat/ (ChatLauncher, ChatPanel, Conversation, useConversation, launcherState, endedReply, chatOutcome)
+│   │   ├── ui/                 # Container, Wordmark, WhatsAppLogo, WaRedirect, NotFoundMessage, flash/ (ClickFlash, flashPlan, flashBus), chat/ (ChatLauncher, ChatPanel, Conversation, useConversation, launcherState, endedReply, chatOutcome)
 │   │   ├── layout/             # SiteHeader (y HeaderOutsideHome), Footer, LanguageSelector
 │   │   ├── providers/          # StoreRehydrate, MotionProvider, ScrollToAnchor
 │   │   └── seo/                # StructuredData (Organization + Service), FaqStructuredData
