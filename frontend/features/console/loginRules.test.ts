@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import { challengeIsSpent, cleanCode, failureMessage } from './loginRules.ts';
 
 test('the wait message gives the minutes only when they are known', () => {
-  assert.equal(failureMessage({ ok: false, reason: 'wait', minutes: 5 }), 'Demasiados intentos. Prueba en 5 minutos');
-  assert.equal(failureMessage({ ok: false, reason: 'wait', minutes: 1 }), 'Demasiados intentos. Prueba en 1 minuto');
-  assert.equal(failureMessage({ ok: false, reason: 'wait', minutes: null }), 'Demasiados intentos. Prueba más tarde');
+  assert.equal(failureMessage({ ok: false, reason: 'wait', minutes: 5 }, 'password'), 'Demasiados intentos. Prueba en 5 minutos');
+  assert.equal(failureMessage({ ok: false, reason: 'wait', minutes: 1 }, 'password'), 'Demasiados intentos. Prueba en 1 minuto');
+  assert.equal(failureMessage({ ok: false, reason: 'wait', minutes: null }, 'password'), 'Demasiados intentos. Prueba más tarde');
 });
 
 test('a rejection never says which field was wrong', () => {
-  assert.equal(failureMessage({ ok: false, reason: 'rejected' }), 'Usuario, contraseña o código incorrectos');
+  assert.equal(failureMessage({ ok: false, reason: 'rejected' }, 'password'), 'Usuario o contraseña incorrectos');
+  assert.equal(failureMessage({ ok: false, reason: 'rejected' }, 'code'), 'Usuario, contraseña o código incorrectos');
 });
 
 test('a pasted code keeps only its first six digits', () => {

@@ -15,7 +15,7 @@ const FILTERS: { label: string; channel: Channel | null }[] = [
   { label: CHANNEL_NAMES.web, channel: 'web' },
   { label: CHANNEL_NAMES.whatsapp, channel: 'whatsapp' },
 ];
-const ROW = 'block min-h-[92px] w-full border-b border-l-4 border-b-[var(--regla)] py-3 pr-5 pl-4 text-left';
+const ROW = 'block min-h-[92px] w-full border-b border-[var(--regla)] px-5 py-3 text-left';
 
 const rowId = (id: number) => `conversation-${id}`;
 
@@ -27,8 +27,8 @@ function Row({ item, selected, onSelect }: { item: InboxItem; selected: boolean;
         id={rowId(item.id)}
         aria-current={selected || undefined}
         onClick={onSelect}
-        className={`${ROW} focus-visible:outline-offset-[-4px] ${
-          selected ? 'border-l-[var(--marca)] bg-[var(--arena)]' : 'border-l-transparent hover:bg-[var(--arena)]'
+        className={`${ROW} focus-visible:outline-offset-[-4px]! ${
+          selected ? 'bg-[var(--arena)] shadow-[inset_4px_0_var(--marca)]' : 'hover:bg-[var(--arena)]'
         }`}
       >
         <span className="block truncate text-[16px] font-medium">{item.company ?? item.contact}</span>
@@ -47,7 +47,7 @@ function LoadingRows() {
     <>
       <Loading />
       {Array.from({ length: 6 }, (_, index) => (
-        <div key={index} className={`${ROW} space-y-2.5 border-l-transparent`}>
+        <div key={index} className={`${ROW} space-y-2.5`}>
           <GreyBar className="h-4 w-1/2" />
           <GreyBar className="h-4 w-5/6" />
           <GreyBar className="h-3 w-1/4" />

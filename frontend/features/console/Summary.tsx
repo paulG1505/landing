@@ -60,7 +60,7 @@ export function Summary({ focusHeading, onExpired }: SummaryProps) {
         >
           {monthLabel(month)}
         </h1>
-        <div className="flex">
+        <div className="-mr-4 flex">
           <button
             type="button"
             aria-label="Mes anterior"

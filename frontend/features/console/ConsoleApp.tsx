@@ -49,15 +49,15 @@ function OpenSession({ justSignedIn, onSignedOut, onExpired }: OpenSessionProps)
 
   return (
     <>
-      <header className="flex min-h-16 items-center gap-5 border-b border-[var(--regla)] px-5">
+      <header className="flex min-h-16 items-center gap-3 border-b border-[var(--regla)] px-5">
         <Wordmark className="mr-auto text-[20px] sm:text-[24px]" />
-        <nav aria-label="Consola" className="flex gap-4 sm:gap-6">
+        <nav aria-label="Consola" className="flex gap-3 self-stretch sm:gap-6">
           {VIEWS.map(({ view: value, label }) => (
             <button
               key={value}
               type="button"
               aria-current={view === value ? 'page' : undefined}
-              className="min-h-11 border-b-2 border-transparent text-[15px] aria-[current]:border-[var(--marca)] aria-[current]:font-medium"
+              className="min-h-11 border-b-2 border-transparent text-[15px] focus-visible:outline-offset-[-4px]! aria-[current]:border-[var(--marca)] aria-[current]:font-medium"
               onClick={() => {
                 setFocusHeading(false);
                 setView(value);

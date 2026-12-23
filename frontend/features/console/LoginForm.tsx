@@ -39,9 +39,11 @@ function SubmitButton({ busy, busyLabel, children }: { busy: boolean; busyLabel:
   );
 }
 
+const ERROR_ID = 'login-error';
+
 function ErrorMessage({ children }: { children: string | null }) {
   return (
-    <p role="alert" className="mt-4 min-h-[3em] text-[15px] leading-normal font-medium">
+    <p id={ERROR_ID} role="alert" className="mt-4 min-h-[3em] text-[15px] leading-normal font-medium">
       {children}
     </p>
   );
@@ -65,13 +67,16 @@ export function LoginForm({ notice, onSignedIn }: LoginFormProps) {
   const [code, setCode] = useState('');
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [error, setError] = useState(notice);
+  const [rejected, setRejected] = useState(false);
   const [busy, setBusy] = useState(false);
   const sending = useRef(false);
+  const passwordInput = useRef<HTMLInputElement>(null);
   const codeInput = useRef<HTMLInputElement>(null);
 
   function backToPassword(message: string | null) {
     setChallenge(null);
     setCode('');
+    setRejected(false);
     setError(message);
   }
 
@@ -81,6 +86,7 @@ export function LoginForm({ notice, onSignedIn }: LoginFormProps) {
     sending.current = true;
     setBusy(true);
     setError(null);
+    setRejected(false);
     await send();
     sending.current = false;
     setBusy(false);
@@ -88,7 +94,12 @@ export function LoginForm({ notice, onSignedIn }: LoginFormProps) {
 
   async function submitPassword() {
     const result = await sendPassword(username, password);
-    if (!result.ok) return setError(failureMessage(result));
+    if (!result.ok) {
+      setError(failureMessage(result, 'password'));
+      if (result.reason !== 'rejected') return;
+      setRejected(true);
+      return passwordInput.current?.focus();
+    }
     setPassword('');
     setPasswordVisible(false);
     setChallenge({ token: result.challenge, startedAt: Date.now(), rejectedCodes: 0 });
@@ -97,7 +108,7 @@ export function LoginForm({ notice, onSignedIn }: LoginFormProps) {
   async function submitCode(current: Challenge) {
     const result = await sendCode(current.token, code);
     if (result.ok) return onSignedIn();
-    const message = failureMessage(result);
+    const message = failureMessage(result, 'code');
     if (result.reason !== 'rejected') return setError(message);
 
     const rejectedCodes = current.rejectedCodes + 1;
@@ -105,6 +116,7 @@ export function LoginForm({ notice, onSignedIn }: LoginFormProps) {
     setChallenge({ ...current, rejectedCodes });
     setCode('');
     setError(message);
+    setRejected(true);
     codeInput.current?.focus();
   }
 
@@ -124,7 +136,8 @@ export function LoginForm({ notice, onSignedIn }: LoginFormProps) {
             inputMode="numeric"
             pattern={`[0-9]{${CODE_LENGTH}}`}
             title="Escribe los 6 dígitos"
-            aria-describedby="code-help"
+            aria-invalid={rejected || undefined}
+            aria-describedby={rejected ? `code-help ${ERROR_ID}` : 'code-help'}
             autoFocus
             className="tabular text-[24px] tracking-[0.3em]"
           />
@@ -149,6 +162,8 @@ export function LoginForm({ notice, onSignedIn }: LoginFormProps) {
             autoCapitalize="none"
             spellCheck={false}
             maxLength={32}
+            aria-invalid={rejected || undefined}
+            aria-describedby={rejected ? ERROR_ID : undefined}
             autoFocus={!username}
           />
           <div className="mt-3">
@@ -162,6 +177,9 @@ export function LoginForm({ notice, onSignedIn }: LoginFormProps) {
               autoCapitalize="none"
               spellCheck={false}
               maxLength={256}
+              ref={passwordInput}
+              aria-invalid={rejected || undefined}
+              aria-describedby={rejected ? ERROR_ID : undefined}
               autoFocus={Boolean(username)}
               action={
                 <button
