@@ -223,7 +223,7 @@ export const en = {
     back: "Back to home",
     privacy: {
       title: "Privacy policy",
-      updated: "Last updated: November 27, 2026",
+      updated: "Last updated: December 23, 2026",
       intro:
         "This policy explains which personal data AIworks receives through this website, what it is used for, and how you can exercise your rights under Ecuador's Organic Law on Personal Data Protection (LOPDP).",
       sections: [
@@ -236,8 +236,8 @@ export const en = {
         {
           title: "What data we receive",
           paragraphs: [
-            "This website has a chat assistant. If you use it, we keep the conversation for 30 days to improve the answers and then delete it. We do not store your IP address in plain form: only a fingerprint that changes every day and is used to limit abuse.",
-            "If you ask for a call, the company and job title you give us go into our sales records. Your phone number only reaches us if you message us on WhatsApp. By email we receive what you choose to send us: your address and the content of your message.",
+            "This website has a chat assistant. If you use it, we keep the conversation and delete it 30 days after its last activity. During that time, authorised members of the AIworks team can read it to follow up on your enquiry and improve the answers. We do not store your IP address in plain form: only a fingerprint that changes every day and is used to limit abuse.",
+            "If you ask for a call, the company and job title you give us go into our sales records. If you also leave your phone number in the chat, we keep it in those records to contact you and delete it 90 days after the record was created. We also receive your number if you message us on WhatsApp. Authorised members of the AIworks team can also read WhatsApp conversations with the assistant. By email we receive what you choose to send us: your address and the content of your message.",
             "The website uses no tracking cookies or analytics tools. Your browser stores the language you chose and, while the tab stays open, a chat session identifier, whether you already closed the assistant notice and whether you already saw the opening animation. None of it can identify you.",
           ],
         },
@@ -245,7 +245,7 @@ export const en = {
           title: "Appointments in the demonstrations",
           paragraphs: [
             "Some demonstrations on this site let you book, change and cancel a test appointment. In them the assistant asks only for your name and a contact phone number; it does not ask for symptoms, ID numbers or medical data, and we suggest using made-up details.",
-            "That data, together with the service, date and time, is kept in an AIworks calendar on Google (Google LLC, in the United States) and on our server, and is deleted every night. A demonstration creates no real appointment and is not sent to any clinic.",
+            "That data, together with the service, date and time, is kept in an AIworks calendar on Google (Google LLC, in the United States) and on our server, and is deleted every night. The conversation with the demonstration's assistant, where you wrote that data, is deleted 30 days after its last activity. A demonstration creates no real appointment and is not sent to any clinic.",
           ],
         },
         {
@@ -258,7 +258,7 @@ export const en = {
         {
           title: "Where it is kept and for how long",
           paragraphs: [
-            "Messages stay in the services you chose to contact us through (Meta's WhatsApp or our email provider), which may process data outside Ecuador. Chat messages are processed by our artificial intelligence provider (Anthropic, in the United States), and our sales records live in Notion; neither uses your data for any other purpose. We keep the conversation for as long as the business relationship lasts or until you ask us to delete it.",
+            "Messages stay in the services you chose to contact us through (Meta's WhatsApp or our email provider), which may process data outside Ecuador. Chat messages are processed by our artificial intelligence provider (Anthropic, in the United States), and our sales records live in Notion; neither uses your data for any other purpose. We keep the company and job title in our sales records for as long as the business relationship lasts or until you ask us to delete them. The conversation in this website's chat is deleted within the period stated above. We keep WhatsApp and email messages for as long as the business relationship lasts or until you ask us to delete them.",
           ],
         },
         {
