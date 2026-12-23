@@ -37,3 +37,14 @@ test('privacy no longer mentions a theme preference', () => {
   assert.match(esText, /1727406223001/);
   assert.match(enText, /1727406223001/);
 });
+
+test('both languages say who reads the chat and how long the phone is kept', () => {
+  const esText = JSON.stringify(es.legal.privacy);
+  const enText = JSON.stringify(en.legal.privacy);
+  for (const claim of [/pueden leerla/, /30 días después de su última actividad/, /a los 90 días/]) {
+    assert.match(esText, claim);
+  }
+  for (const claim of [/can read it/, /30 days after its last activity/, /after 90 days/]) {
+    assert.match(enText, claim);
+  }
+});

@@ -223,7 +223,7 @@ export const es = {
     back: "Volver al inicio",
     privacy: {
       title: "Política de privacidad",
-      updated: "Última actualización: 27 de noviembre de 2026",
+      updated: "Última actualización: 23 de diciembre de 2026",
       intro:
         "Esta política explica qué datos personales recibe AIworks a través de este sitio, para qué los usa y cómo puede ejercer sus derechos según la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP).",
       sections: [
@@ -236,8 +236,8 @@ export const es = {
         {
           title: "Qué datos recibimos",
           paragraphs: [
-            "Este sitio tiene un asistente de chat. Si usted lo usa, guardamos la conversación durante 30 días para mejorar las respuestas y después la borramos. No guardamos su dirección IP en claro: solo una huella que cambia cada día y que sirve para limitar abusos.",
-            "Si usted pide una llamada, la empresa y el cargo que indique pasan a nuestro registro comercial. Su número de teléfono solo nos llega si usted nos escribe por WhatsApp. Por correo recibimos lo que decida enviarnos: su dirección y el contenido de su mensaje.",
+            "Este sitio tiene un asistente de chat. Si usted lo usa, guardamos la conversación y la borramos 30 días después de su última actividad. Durante ese tiempo, personas autorizadas del equipo de AIworks pueden leerla para dar seguimiento a su consulta y mejorar las respuestas. No guardamos su dirección IP en claro: solo una huella que cambia cada día y que sirve para limitar abusos.",
+            "Si usted pide una llamada, la empresa y el cargo que indique pasan a nuestro registro comercial. Si además deja su número de teléfono en el chat, lo guardamos en ese registro para contactarle y lo borramos a los 90 días. También recibimos su número si nos escribe por WhatsApp. Por correo recibimos lo que decida enviarnos: su dirección y el contenido de su mensaje.",
             "El sitio no usa cookies de seguimiento ni herramientas de analítica. Su navegador guarda el idioma que eligió y, mientras la pestaña esté abierta, un identificador de la sesión del chat, si ya cerró el aviso del asistente y si ya vio la animación de inicio. Nada de eso sirve para identificarle.",
           ],
         },
@@ -258,7 +258,7 @@ export const es = {
         {
           title: "Dónde se guardan y por cuánto tiempo",
           paragraphs: [
-            "Los mensajes quedan en los servicios que usted eligió para escribirnos (WhatsApp de Meta o nuestro proveedor de correo), que pueden procesar datos fuera del Ecuador. Los mensajes del chat los procesa nuestro proveedor de inteligencia artificial (Anthropic, en Estados Unidos) y el registro comercial vive en Notion; ninguno usa sus datos para otros fines. Conservamos la conversación mientras dure la relación comercial o hasta que usted pida su eliminación.",
+            "Los mensajes quedan en los servicios que usted eligió para escribirnos (WhatsApp de Meta o nuestro proveedor de correo), que pueden procesar datos fuera del Ecuador. Los mensajes del chat los procesa nuestro proveedor de inteligencia artificial (Anthropic, en Estados Unidos) y el registro comercial vive en Notion; ninguno usa sus datos para otros fines. La conversación del chat de este sitio se borra en el plazo indicado arriba. Los mensajes de WhatsApp y de correo los conservamos mientras dure la relación comercial o hasta que usted pida su eliminación.",
           ],
         },
         {
