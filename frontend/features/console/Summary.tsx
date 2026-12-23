@@ -9,7 +9,7 @@ import { useLoad } from './useLoad';
 
 const MONTHS_BACK = 24;
 const MONTH_BUTTON =
-  'inline-flex size-11 items-center justify-center disabled:cursor-default disabled:text-[var(--regla-arena)]';
+  'inline-flex size-11 items-center justify-center aria-disabled:cursor-default aria-disabled:text-[var(--regla-arena)]';
 
 const focusOnMount = (heading: HTMLElement | null) => heading?.focus();
 
@@ -44,6 +44,7 @@ interface SummaryProps {
 export function Summary({ focusHeading, onExpired }: SummaryProps) {
   const [latest] = useState(() => currentMonth(new Date()));
   const [month, setMonth] = useState(latest);
+  const oldest = shiftMonth(latest, -MONTHS_BACK);
   const load = useCallback(() => fetchSummary(month), [month]);
   const { result, retry } = useLoad(load, onExpired);
   const data = result?.ok ? result.data : undefined;
@@ -64,8 +65,8 @@ export function Summary({ focusHeading, onExpired }: SummaryProps) {
             type="button"
             aria-label="Mes anterior"
             className={MONTH_BUTTON}
-            disabled={month === shiftMonth(latest, -MONTHS_BACK)}
-            onClick={() => setMonth(shiftMonth(month, -1))}
+            aria-disabled={month === oldest}
+            onClick={() => month !== oldest && setMonth(shiftMonth(month, -1))}
           >
             <ChevronLeft aria-hidden size={22} />
           </button>
@@ -73,8 +74,8 @@ export function Summary({ focusHeading, onExpired }: SummaryProps) {
             type="button"
             aria-label="Mes siguiente"
             className={MONTH_BUTTON}
-            disabled={month === latest}
-            onClick={() => setMonth(shiftMonth(month, 1))}
+            aria-disabled={month === latest}
+            onClick={() => month !== latest && setMonth(shiftMonth(month, 1))}
           >
             <ChevronRight aria-hidden size={22} />
           </button>
@@ -93,7 +94,7 @@ export function Summary({ focusHeading, onExpired }: SummaryProps) {
             <Figure label="Contactos activos" value={data && data.web + data.whatsapp} />
             <Figure label="Web" value={data?.web} />
             <Figure label="WhatsApp" value={data?.whatsapp} />
-            <Figure label="Dejaron datos" value={data?.leads} />
+            <Figure label="Pasaron al equipo" value={data?.leads} />
           </dl>
           <dl className="mt-4 border-b border-[var(--regla)]">
             <DetailRow label="Costo del modelo" value={data && formatUsd(data.costUsd)} />

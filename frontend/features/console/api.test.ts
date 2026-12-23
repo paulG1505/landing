@@ -163,3 +163,39 @@ test('reads: 401 is an expired session, 404 a missing conversation, the rest a f
   }) as typeof fetch;
   assert.deepEqual(await fetchSummary('2026-12'), { ok: false, reason: 'failed' });
 });
+
+test('reads: a 200 with another shape is a failure, not an empty month', async () => {
+  globalThis.fetch = answer(200, {});
+  assert.deepEqual(await fetchSummary('2026-12'), { ok: false, reason: 'failed' });
+  globalThis.fetch = answer(200, {
+    id: 7, canal: 'web', contacto: 'Visitante web', empresa: null, cargo: null,
+    atendida_humano: false, creada: '2026-12-17T15:00:00Z',
+    mensajes: [{ quien: 'desconocido', texto: 'Hola', hora: null }],
+  });
+  assert.deepEqual(await fetchConversation(7), { ok: false, reason: 'failed' });
+});
+
+test('reads: conversations never stay in the browser cache', async () => {
+  let cache: RequestCache | undefined;
+  globalThis.fetch = (async (_url: string, init: RequestInit) => {
+    cache = init.cache;
+    return new Response('{}');
+  }) as typeof fetch;
+  await fetchConversation(7);
+  assert.equal(cache, 'no-store');
+});
+
+test('a body that never arrives ends after the timeout', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  globalThis.fetch = (async (_url: string, init: RequestInit) => {
+    const body = new ReadableStream({
+      start: (controller) =>
+        init.signal?.addEventListener('abort', () => controller.error(new DOMException('aborted', 'AbortError'))),
+    });
+    return new Response(body);
+  }) as typeof fetch;
+  const pending = fetchSummary('2026-12');
+  await new Promise((resolve) => setImmediate(resolve));
+  t.mock.timers.tick(20_000);
+  assert.deepEqual(await pending, { ok: false, reason: 'failed' });
+});

@@ -144,7 +144,7 @@ export function Inbox({ onExpired }: { onExpired: () => void }) {
               key={label}
               type="button"
               aria-pressed={channel === value}
-              className="min-h-12 border-b-2 border-transparent text-[15px] aria-pressed:border-[var(--marca)] aria-pressed:font-medium"
+              className="min-h-12 min-w-11 border-b-2 border-transparent text-[15px] aria-pressed:border-[var(--marca)] aria-pressed:font-medium"
               onClick={() => {
                 setChannel(value);
                 setSelectedId(null);

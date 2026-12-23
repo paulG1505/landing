@@ -76,7 +76,8 @@ export async function signOut(): Promise<boolean> {
 }
 
 export type Channel = 'web' | 'whatsapp';
-export type Speaker = 'cliente' | 'karen' | 'persona';
+const SPEAKERS = ['cliente', 'karen', 'persona'] as const;
+export type Speaker = (typeof SPEAKERS)[number];
 
 export interface MonthSummary {
   web: number;
@@ -140,7 +141,7 @@ interface WireConversation extends WireHeader {
 }
 
 async function load<Wire, T>(path: string, read: (body: Wire) => T): Promise<LoadResult<T>> {
-  const response = await request(path, { method: 'GET' });
+  const response = await request(path, { method: 'GET', cache: 'no-store' });
   if (response?.status === 401) return { ok: false, reason: 'expired' };
   if (response?.status === 404) return { ok: false, reason: 'missing' };
   if (!response?.ok) return { ok: false, reason: 'failed' };
@@ -149,6 +150,16 @@ async function load<Wire, T>(path: string, read: (body: Wire) => T): Promise<Loa
   } catch {
     return { ok: false, reason: 'failed' };
   }
+}
+
+function readCount(value: number): number {
+  if (!Number.isFinite(value)) throw new TypeError('Expected a number');
+  return value;
+}
+
+function readSpeaker(value: Speaker): Speaker {
+  if (!SPEAKERS.includes(value)) throw new TypeError('Unknown speaker');
+  return value;
 }
 
 function readHeader(wire: WireHeader): ConversationHeader {
@@ -163,11 +174,11 @@ function readHeader(wire: WireHeader): ConversationHeader {
 
 export function fetchSummary(month: string): Promise<LoadResult<MonthSummary>> {
   return load(`/resumen?mes=${month}`, (wire: WireSummary) => ({
-    web: wire.web,
-    whatsapp: wire.whatsapp,
-    leads: wire.leads,
-    handledByPerson: wire.atendidas_humano,
-    costUsd: wire.costo_usd,
+    web: readCount(wire.web),
+    whatsapp: readCount(wire.whatsapp),
+    leads: readCount(wire.leads),
+    handledByPerson: readCount(wire.atendidas_humano),
+    costUsd: readCount(wire.costo_usd),
   }));
 }
 
@@ -175,7 +186,8 @@ export function fetchInbox(channel: Channel | null, before: string | null): Prom
   const query = new URLSearchParams();
   if (channel) query.set('canal', channel);
   if (before) query.set('antes', before);
-  return load(`/conversaciones${query.size ? `?${query}` : ''}`, (wire: WireInbox) => ({
+  const search = query.toString();
+  return load(`/conversaciones${search && `?${search}`}`, (wire: WireInbox) => ({
     conversations: wire.conversaciones.map((item) => ({
       ...readHeader(item),
       updatedAt: item.actualizada,
@@ -190,6 +202,6 @@ export function fetchConversation(id: number): Promise<LoadResult<ConversationDe
     ...readHeader(wire),
     handledByPerson: wire.atendida_humano,
     createdAt: wire.creada,
-    messages: wire.mensajes.map(({ quien, texto, hora }) => ({ speaker: quien, text: texto, time: hora })),
+    messages: wire.mensajes.map(({ quien, texto, hora }) => ({ speaker: readSpeaker(quien), text: texto, time: hora })),
   }));
 }
