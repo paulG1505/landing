@@ -102,6 +102,12 @@ grep -qF '"FAQPage"' "$OUT/preguntas.html" 2>/dev/null \
   && ok "/preguntas declares FAQPage" || bad "/preguntas declares FAQPage (not found)"
 absent_in_html "FAQPage" "the home does not declare FAQPage"
 
+heading "Requirement: client portal entry"
+in_html 'href="https://portal.aiworks.lat"' "the home links to the portal"
+grep -qF 'content="0;url=https://portal.aiworks.lat"' "$OUT/consola.html" 2>/dev/null \
+  && ok "/consola redirects to the portal" || bad "/consola redirects to the portal (not found)"
+absent "X-Consola" "the old console no longer ships"
+
 heading "Bundle weight"
 if [ -f "$OUT/videos/landing.mp4" ]; then
   bad "the 60 MB video is still in the build"

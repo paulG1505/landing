@@ -23,7 +23,7 @@ frontend/
 │   │   ├── demo/page.tsx        # /demo#<slug> (sin hash: galería)
 │   │   ├── wa/page.tsx          # Redirección a WhatsApp con el mensaje genérico (`/wa`)
 │   │   └── wa/[channel]/page.tsx # Redirecciones fijas a WhatsApp por canal (`/wa/ig`, `/wa/fb`, `/wa/volante`)
-│   ├── consola/page.tsx         # Consola privada (noindex, fuera del sitemap, sin layout del sitio)
+│   ├── consola/page.tsx         # Redirige al portal de clientes (portal.aiworks.lat); noindex, fuera del sitemap
 │   ├── globals.css              # Tokens v3, tonos por sección, clases del sistema, movimiento
 │   ├── icon.svg / favicon.ico / apple-icon.png
 │   ├── manifest.ts · sitemap.ts
@@ -42,8 +42,7 @@ frontend/
 │   ├── final-cta/               # Pantalla 5: «¿Qué le está costando más?» (#contacto)
 │   ├── how-we-work/             # Página /como-trabajamos
 │   ├── faq/                     # Página /preguntas (acordeón accesible)
-│   ├── legal/                   # Página de privacidad
-│   └── console/                 # Consola de conversaciones: login de 2 pasos, resumen y bandeja (api, loginRules y format con tests)
+│   └── legal/                   # Página de privacidad
 │
 ├── shared/
 │   ├── components/
