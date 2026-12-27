@@ -103,9 +103,17 @@ grep -qF '"FAQPage"' "$OUT/preguntas.html" 2>/dev/null \
 absent_in_html "FAQPage" "the home does not declare FAQPage"
 
 heading "Requirement: client portal entry"
-in_html 'href="https://portal.aiworks.lat"' "the home links to the portal"
+for region in header footer; do
+  perl -0ne "print \$& while m{<$region\\b.*?</$region>}sg" "$OUT/index.html" 2>/dev/null \
+    | grep -qF 'href="https://portal.aiworks.lat"' \
+    && ok "the home $region links to the portal" || bad "the home $region links to the portal (not found)"
+done
 grep -qF 'content="0;url=https://portal.aiworks.lat"' "$OUT/consola.html" 2>/dev/null \
   && ok "/consola redirects to the portal" || bad "/consola redirects to the portal (not found)"
+for tag in main h1; do
+  grep -qE "<$tag[ >]" "$OUT/consola.html" 2>/dev/null \
+    && ok "/consola has a <$tag>" || bad "/consola has a <$tag> (not found)"
+done
 absent "X-Consola" "the old console no longer ships"
 
 heading "Bundle weight"

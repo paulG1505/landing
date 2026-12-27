@@ -11,14 +11,14 @@ export default function ConsolePage() {
     <>
       <meta httpEquiv="refresh" content={`0;url=${PORTAL_URL}`} />
       <script dangerouslySetInnerHTML={{ __html: `location.replace(${JSON.stringify(PORTAL_URL)})` }} />
-      <div className="mx-auto max-w-md px-4 py-24 text-center">
-        <p>Abriendo el portal de clientes…</p>
+      <main id="main" className="mx-auto max-w-md px-4 py-24 text-center">
+        <h1>Abriendo el portal de clientes…</h1>
         <p className="mt-4">
-          <a className="underline" href={PORTAL_URL}>
+          <a className="inline-flex min-h-11 items-center underline" href={PORTAL_URL}>
             Si no se abre, toque aquí para entrar al portal
           </a>
         </p>
-      </div>
+      </main>
     </>
   );
 }
