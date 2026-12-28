@@ -47,8 +47,6 @@
   outline: none;
 }
 
-/* ---------- Stacked: no JavaScript, short windows, reduced motion ---------- */
-
 html:not(.pinned) .products {
   padding-top: var(--header-h);
 }
@@ -78,7 +76,6 @@ html:not(.pinned) .product-note {
   justify-self: end;
 }
 
-/* ---------- Pinned: one screen, the scroll picks the product ---------- */
 /* The products that are off stay in the accessibility tree and the tab order: focus brings their step. */
 
 html.pinned .products {
@@ -240,8 +237,6 @@ html.pinned .product[data-on] .product-note {
 .product-note {
   margin: 0;
 }
-
-/* ---------- What each shape holds ---------- */
 
 .talk {
   display: flex;

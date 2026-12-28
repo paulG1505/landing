@@ -43,6 +43,7 @@ export const es = {
       title: "Un sistema que concilia su banco.",
       body: "Cruza cada depósito con su factura. Usted revisa solo lo que no cuadra.",
       note: "Ejemplo de lo que podemos construirle",
+      cta: "Quiero algo así",
       head: ["Banco", "Factura"],
       rows: [
         ["1.240,00", "0412"],
@@ -57,6 +58,7 @@ export const es = {
       title: "Un lector para las facturas que hoy digita.",
       body: "Saca los datos de cada PDF apenas llega. Una persona revisa solo lo que no está claro.",
       note: "Ejemplo de lo que podemos construirle",
+      cta: "Quiero algo así",
       heading: "Factura",
       fields: [
         ["Proveedor", "Papelera Ejemplo"],

@@ -2,8 +2,6 @@
   fill: var(--mark-light, currentColor);
 }
 
-/* ---------- Launcher ---------- */
-
 .chat-launcher {
   display: grid;
   place-items: center;
@@ -55,8 +53,6 @@
 .chat-close:hover {
   color: var(--ink);
 }
-/* ---------- Panel ---------- */
-
 .chat-panel {
   position: fixed;
   inset: 0;
@@ -119,8 +115,6 @@
   font-size: 14px;
   line-height: 1.3;
 }
-
-/* ---------- Conversation ---------- */
 
 .chat-log {
   display: flex;
@@ -281,8 +275,6 @@
   margin: 0 0 18px;
 }
 
-/* ---------- Composer ---------- */
-
 .chat-foot {
   border-top: 1px solid var(--rule);
 }
@@ -378,8 +370,6 @@
 .chat-legal p {
   margin: 0;
 }
-
-/* ---------- /demo: conversation ---------- */
 
 .demo-aside {
   display: none;
@@ -520,8 +510,6 @@
     padding: 16px 20px 20px;
   }
 }
-
-/* ---------- /demo: gallery and notices ---------- */
 
 .demo-gallery-top {
   display: grid;

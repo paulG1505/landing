@@ -43,6 +43,14 @@ function ProductStep({ index, step, shape, name, title, body, note, actions, chi
   );
 }
 
+function IdeaLink({ children }: { children: ReactNode }) {
+  return (
+    <a href="#idea" className="text-link">
+      {children}
+    </a>
+  );
+}
+
 export function Products() {
   const { t } = useTranslation();
   const { hero, assistant, bank, invoices, idea, label } = t.products;
@@ -87,10 +95,10 @@ export function Products() {
         >
           <AssistantFigure copy={assistant} />
         </ProductStep>
-        <ProductStep index={2} step={step} shape="sheet" {...bank}>
+        <ProductStep index={2} step={step} shape="sheet" {...bank} actions={<IdeaLink>{bank.cta}</IdeaLink>}>
           <BankFigure copy={bank} />
         </ProductStep>
-        <ProductStep index={3} step={step} shape="page" {...invoices}>
+        <ProductStep index={3} step={step} shape="page" {...invoices} actions={<IdeaLink>{invoices.cta}</IdeaLink>}>
           <InvoiceFigure copy={invoices} />
         </ProductStep>
         <ProductStep index={4} step={step} shape="pill" {...idea}>

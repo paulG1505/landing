@@ -43,6 +43,7 @@ export const en = {
       title: "A system that reconciles your bank.",
       body: "It matches every deposit with its invoice. You review only what does not add up.",
       note: "Example of what we can build for you",
+      cta: "I want something like this",
       head: ["Bank", "Invoice"],
       rows: [
         ["1,240.00", "0412"],
@@ -57,6 +58,7 @@ export const en = {
       title: "A reader for the invoices you retype.",
       body: "It takes the data out of each PDF on arrival. A person checks only what is unclear.",
       note: "Example of what we can build for you",
+      cta: "I want something like this",
       heading: "Invoice",
       fields: [
         ["Supplier", "Papelera Ejemplo"],

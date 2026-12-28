@@ -148,7 +148,7 @@ async function navigation(context) {
       document.querySelector('.product-hero .text-link').focus({ preventScroll: true });
     });
     const seen = [];
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 6; i++) {
       await page.cli('press', 'Tab');
       await pause(1200);
       seen.push(await page.eval(() => {
@@ -157,7 +157,7 @@ async function navigation(context) {
         return `${step} ${activeElement.getAttribute('href') ?? activeElement.name ?? ''} ${window.__e2e.shown(activeElement)}`;
       }));
     }
-    expectEqual(seen, ['1 /demo true', '1 #precios true', '4 text true', '4  true'], 'focus');
+    expectEqual(seen, ['1 /demo true', '1 #precios true', '2 #idea true', '3 #idea true', '4 text true', '4  true'], 'focus');
   });
   await report.check('REQ-3 a screen reader finds the five headings', async () => {
     await page.eval(() => window.__e2e.step(0));
