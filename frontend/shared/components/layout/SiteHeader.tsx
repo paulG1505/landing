@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Wordmark } from '@/shared/components/ui/Wordmark';
+import { PORTAL_URL } from '@/shared/constants/site';
 import { useTranslation } from '@/shared/hooks/useTranslation';
 import { newTabNotice, whatsappTextLink } from '@/shared/lib/whatsapp';
 import { cn } from '@/shared/lib/utils';
@@ -29,6 +30,9 @@ export function SiteHeader({ className }: { className?: string }) {
         <Link href="/#precios" className={cn(LINK_CLASS, 'text-[var(--c-texto)] max-[900px]:hidden')}>
           {t.header.nav.pricing}
         </Link>
+        <a href={PORTAL_URL} className={cn(LINK_CLASS, 'text-[var(--c-texto)] max-[900px]:hidden')}>
+          {t.header.signIn}
+        </a>
         <a
           href={whatsappTextLink(t.header.whatsappMessage)}
           target="_blank"

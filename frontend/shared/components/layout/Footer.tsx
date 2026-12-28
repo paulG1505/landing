@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { LanguageSelector } from '@/shared/components/layout/LanguageSelector';
 import { Wordmark } from '@/shared/components/ui/Wordmark';
+import { PORTAL_URL } from '@/shared/constants/site';
 import { useTranslation } from '@/shared/hooks/useTranslation';
 
 const LINK_CLASS = 'text-link inline-flex min-h-11 items-center text-sm text-hueso';
@@ -28,6 +29,9 @@ export function Footer() {
             <Link href="/privacidad" className={LINK_CLASS}>
               {copy.privacy}
             </Link>
+            <a href={PORTAL_URL} className={LINK_CLASS}>
+              {copy.portal}
+            </a>
             <LanguageSelector />
           </nav>
           <span className="font-mono tracking-[0.08em] text-hueso-medio">{copy.copyright}</span>

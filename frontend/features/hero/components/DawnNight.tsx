@@ -26,6 +26,7 @@ export function DawnNight({ stage, blurPx, lineBStyle }: DawnNightProps) {
           <div className="flex items-center gap-8 text-[15px] font-medium">
             <span className="max-[900px]:hidden">{header.nav.demo}</span>
             <span className="max-[900px]:hidden">{header.nav.pricing}</span>
+            <span className="max-[900px]:hidden">{header.signIn}</span>
             <span className="text-[var(--c-clave)]">{header.whatsapp}&nbsp;↗</span>
           </div>
         </div>

@@ -2,6 +2,7 @@ export const es = {
   header: {
     homeLabel: "AIworks, ir al inicio",
     navLabel: "Principal",
+    signIn: "Ingresar",
     whatsapp: "WhatsApp",
     whatsappMessage: "Hola, quiero saber más del asistente.",
     nav: {
@@ -217,6 +218,7 @@ export const es = {
     howWeWork: "Cómo trabajamos",
     faq: "Preguntas",
     privacy: "Privacidad",
+    portal: "Portal de clientes",
     copyright: "© 2026 AIworks",
   },
   notFound: {
