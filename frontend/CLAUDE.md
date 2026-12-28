@@ -1,7 +1,7 @@
 # Landing Page Project
 
 ## 📋 Project Overview
-Landing de AIworks (consultora de software con IA, Quito) construida con Next.js 16, React 19, TypeScript, Tailwind CSS 4 y Motion, siguiendo Screaming Architecture.
+Landing de AIworks (consultora de software con IA, Quito) construida con Next.js 16, React 19, TypeScript y Tailwind CSS 4, siguiendo Screaming Architecture.
 
 ## 🏗️ Architecture: Screaming Architecture
 
@@ -12,46 +12,37 @@ This project follows **Screaming Architecture** - the folder structure screams w
 ```
 frontend/
 ├── app/                          # Next.js App Router (infraestructura)
-│   ├── layout.tsx               # Layout raíz: <html>, fuentes, script del <head> (js + noche del amanecer)
+│   ├── layout.tsx               # <html>, fuente, script del <head> (idioma y versión de la portada)
 │   ├── not-found.tsx            # 404 sin encabezado ni chat: Next la incluye en todas las rutas
 │   ├── (sitio)/                 # Páginas públicas; el grupo no cambia las direcciones
-│   │   ├── layout.tsx           # Metadata del sitio, encabezado, footer, chat, destello
-│   │   ├── page.tsx             # Inicio: 5 pantallas (hero y el resto con next/dynamic)
-│   │   ├── como-trabajamos/page.tsx # Las 3 fases + cinta de tecnologías
-│   │   ├── preguntas/page.tsx   # FAQ + su FAQPage (el único del sitio)
-│   │   ├── privacidad/page.tsx  # Política de privacidad (LOPDP); único lugar con el RUC
+│   │   ├── layout.tsx           # Metadata, datos estructurados, encabezado, pie y chat
+│   │   ├── page.tsx             # Inicio: productos, cómo trabajamos, precios, contacto
+│   │   ├── como-trabajamos/ · preguntas/ · privacidad/ (único lugar con el RUC)
 │   │   ├── demo/page.tsx        # /demo#<slug> (sin hash: galería)
-│   │   ├── wa/page.tsx          # Redirección a WhatsApp con el mensaje genérico (`/wa`)
-│   │   └── wa/[channel]/page.tsx # Redirecciones fijas a WhatsApp por canal (`/wa/ig`, `/wa/fb`, `/wa/volante`)
-│   ├── consola/page.tsx         # Redirige al portal de clientes (portal.aiworks.lat); noindex, fuera del sitemap
-│   ├── globals.css              # Tokens v3, tonos por sección, clases del sistema, movimiento
-│   ├── icon.svg / favicon.ico / apple-icon.png
+│   │   └── wa/                  # Redirecciones a WhatsApp, genérica y por canal
+│   ├── consola/page.tsx         # Redirige al portal de clientes; noindex, fuera del sitemap
+│   ├── globals.css              # Tokens v4 y clases compartidas
+│   ├── home.css · pages.css · chat.css
 │   ├── manifest.ts · sitemap.ts
 │
 ├── features/                     # Bloques de negocio (EL NÚCLEO)
-│   ├── hero/                    # Pantalla 1: titular, conversación de ejemplo y amanecer
-│   │   ├── lib/                 # dawnPlan (cuándo corre, línea de tiempo, script del <head>), scramble (puros, con tests)
-│   │   ├── hooks/               # useDawn
-│   │   └── components/          # Hero, DawnNight (clon de noche aria-hidden + inert)
-│   ├── pain-points/             # Pantalla 2: «Quiero dejar de…» (#servicios)
-│   ├── demo/                    # Pantalla 3 «IA con orden» (#demo) y la página /demo
-│   │   ├── data/                # sectorDemos.ts (solo slugs sector-*)
-│   │   ├── lib/                 # homeDemo (guion de la home), demoView, demoPhase (puros, con tests)
-│   │   └── components/          # HomeDemo, DemoAssistant, DemoGallery, DemoNotice…
-│   ├── pricing/                 # Pantalla 4: precio (#precios)
-│   ├── final-cta/               # Pantalla 5: «¿Qué le está costando más?» (#contacto)
-│   ├── how-we-work/             # Página /como-trabajamos
-│   ├── faq/                     # Página /preguntas (acordeón accesible)
-│   └── legal/                   # Página de privacidad
+│   ├── products/                # Portada: cuatro formas, un producto por tramo de scroll
+│   │   ├── lib/stepPlan.ts      # Altura del scroll → producto (puro, con pruebas)
+│   │   └── lib/pinned.ts        # Cuándo va la versión fija y cuándo la apilada
+│   ├── approach/                # Línea de tiempo y tecnología (#como, #tecnologia)
+│   ├── pricing/                 # Precios (#precios)
+│   ├── contact/                 # Cierre (#contacto)
+│   ├── demo/                    # La página /demo
+│   ├── how-we-work/ · faq/ · legal/ # Páginas internas
 │
 ├── shared/
 │   ├── components/
-│   │   ├── ui/                 # Container, Wordmark, WhatsAppLogo, WaRedirect, NotFoundMessage, flash/ (ClickFlash, flashPlan, flashBus), chat/ (ChatLauncher, ChatPanel, Conversation, useConversation, launcherState, endedReply, chatOutcome)
-│   │   ├── layout/             # SiteHeader (y HeaderOutsideHome), Footer, LanguageSelector
-│   │   ├── providers/          # StoreRehydrate, MotionProvider, ScrollToAnchor
+│   │   ├── ui/                 # Wordmark, WaRedirect, NotFoundMessage, chat/
+│   │   ├── layout/             # SiteHeader, Footer, LanguageSelector, SkipLink
+│   │   ├── providers/          # LocaleSync, ScrollToAnchor
 │   │   └── seo/                # StructuredData (Organization + Service), FaqStructuredData
-│   ├── hooks/                   # useReveal, useIntersectionObserver, useMediaQuery, usePrefersReducedMotion, useTranslation
-│   ├── lib/                     # i18n (es/en), anchorAliases.ts, whatsapp.ts, waChannels.ts, demoSlug.ts, publicUrl.ts, utils.ts
+│   ├── hooks/                   # useTranslation
+│   ├── lib/                     # i18n (es/en), anchorAliases, whatsapp, waChannels, demoSlug, publicUrl
 │   ├── store/                   # Zustand: idioma, UI
 │   ├── types/ · constants/
 │
@@ -85,7 +76,7 @@ frontend/
 - **Framework**: Next.js 16 (App Router), export estático (`output: "export"`) a GitHub Pages
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS 4 + tokens propios en `app/globals.css`
-- **Animación**: Motion (`motion/react`), cargado con `LazyMotion` + `domAnimation`
+- **Animación**: solo CSS; sin librerías
 - **State Management**: Zustand
 - **Linting**: ESLint
 - **Package Manager**: npm
@@ -107,51 +98,39 @@ frontend/
   Úsala para pautas de UX, accesibilidad y movimiento. Sus recomendaciones de paleta y
   tipografía son genéricas: las decisiones de marca de abajo mandan.
 
-### Sistema visual (v3, nov 2026)
+### Sistema visual (v4, dic 2026)
 
-Los tokens y su contraste calculado están comentados al inicio de `app/globals.css`.
+La idea y las decisiones están en `../changes/rediseno-landing-v4/design.md`; los tokens y su
+contraste, al inicio de `app/globals.css`.
 
-- **Tipografía**: Bricolage Grotesque para titulares (`.display` con la escala
-  `--d-xl/--d-l/--d-m/--h`), Geist para cuerpo y UI, Geist Mono para etiquetas (`.mono-label`).
-  La palabra clave de cada titular se marca **solo con color**.
-- **Color**: Papel (`--papel` #F7F6F3) y Noche (`--noche` #171513), con un único acento
-  petróleo: `--marca` #0B6571 sobre Papel y `--marca-clara` #5CC3CC sobre Noche.
-- **Tono por sección, sin selector de tema**: cada `<section>` lleva `data-tone="light|dark"`
-  y las oscuras la clase `.tone-night`, que redefine `--c-texto`, `--c-media`, `--c-regla` y
-  `--c-clave`. El destello lee `data-tone`. No hay modo oscuro ni preferencia guardada.
-- **Contraste**: todo texto ≥ 4,5:1 sobre su tono. Si agregas un par nuevo, calcúlalo y
-  anótalo junto al token.
-- **Estructura**: la home son 5 pantallas (`.screen` + `.screen-wrap`), con el segundo renglón
-  de los titulares corrido (`.indent-step`). Las páginas internas usan `.page-screen`.
-- **Anclas**: `#servicios`, `#demo`, `#precios` y `#contacto`. Las viejas (`#procesos`,
-  `#ejemplos`, `#porque`, `#demos`, `#proceso`, `#preguntas`) se resuelven en
-  `shared/lib/anchorAliases.ts` y las aplica `ScrollToAnchor`. Si quitas o renombras un id,
-  agrega su alias y actualiza `app/sitemap.ts`.
-- **Afirmaciones**: cero cifras inventadas, cero sellos, cero superlativos. Todo ejemplo va
-  rotulado como tal. `scripts/verify-landing.sh` lo comprueba sobre el build.
+- **Blanco, tinta y petróleo.** Sin sombras ni degradados. `--niebla` es el único bloque de color de fondo.
+- **Una sola letra**, Zalando Sans. Títulos `.title` con `.title-xl/-l/-m/-s`, peso 400; texto `.lede`,
+  `.soft`, `.small`. Sin mayúsculas espaciadas, sin monoespaciada, sin una palabra en color.
+- **La audacia va en las formas de la portada**, y en nada más.
+- **Contraste**: todo texto ≥ 4,5:1.
+- **Anclas**: `#productos`, `#servicios`, `#facturas`, `#idea`, `#como`, `#tecnologia`, `#precios` y
+  `#contacto`. Las viejas se resuelven en `shared/lib/anchorAliases.ts`. Si quita o renombra un id,
+  agregue su alias y actualice `app/sitemap.ts`.
+- **Afirmaciones**: cero cifras inventadas, cero sellos, cero superlativos. Lo que no está construido se
+  rotula como ejemplo. `scripts/verify-landing.sh` lo comprueba sobre el build.
 
-### Movimiento
+### Portada (`features/products/`)
 
-- **Amanecer** (`features/hero`): la primera visita de la pestaña arranca en Noche, muestra la
-  conversación y abre el día con un círculo de luz desde el `✓✓`, mientras «hecho solo.» se
-  descifra. Corre una vez por sesión (`sessionStorage['aiworks-amanecer']`), no corre con hash,
-  con scroll ni con movimiento reducido, y cualquier toque, tecla, rueda o scroll lo salta. El
-  HTML servido es el día; el script del `<head>` (`dawnPendingScript`) pinta la noche antes de
-  que cargue React y se quita solo a los 3 s si React no llega.
-- **Destello** (`shared/components/ui/flash`): un solo nodo `.fx` responde a cada clic en un
-  enlace o botón, con el tono de la sección; `triggerFlash` lo dispara desde código.
-- **Entradas por palabra**: las pantallas 2 a 5 usan `useReveal` y marcan sus bloques con
-  `.w`, `.w2`…`.w5` (`.w-flat` sin desenfoque). Entran una sola vez.
-- El estado oculto de todo lo anterior vive bajo `html.js` y
-  `prefers-reduced-motion: no-preference`, así el contenido se ve sin JS y quieto con
-  movimiento reducido (el destello queda en un resplandor de 240 ms).
-- **Motion** solo donde aporta algo que CSS no resuelve bien (la línea de fases de
-  `/como-trabajamos`). Usa los componentes `m.*`, no `motion.*` (`LazyMotion` va en modo
-  `strict`). `MotionConfig reducedMotion="user"` aplica el movimiento reducido a todo Motion.
-- Solo `transform`, `opacity`, `filter` y `clip-path`. Desplazamientos de hover < 2 px, salvo las
-  opciones de «Quiero dejar de…» (`.option-row`), que se corren 6 px como en la maqueta v3
-  (decisión de Paul, 2026-11-27). Todo movimiento que dure más de 5 s debe poder pausarse (la
-  cinta de tecnologías tiene su botón).
+- **Dos versiones del mismo HTML.** Por defecto, apilada. `html.pinned` activa la escena fija; lo pone el
+  script del `<head>` y se quita si React no llega en 6 segundos. **Todo cambio se prueba en las dos.**
+- Cada forma tiene dos lugares en `products.css`: en la familia (`--f*`) y sola (`--e*`), en fracciones de `--s`.
+- Un producto fuera de turno lleva `opacity: 0` y `pointer-events: none`, nunca `visibility: hidden`: así no
+  recibe clics, pero el teclado y el lector de pantalla sí llegan, y el foco trae su paso.
+- Los enlaces `#producto` los atiende `useProductSteps`, porque un elemento fijo no tiene dónde desplazarse.
+- Curvas: `--morph` para las formas, `--out` para lo que aparece. Nada de entradas por sección.
+
+### Idioma
+
+- El HTML sale en inglés. `shared/lib/i18n/locale.ts` decide antes de pintar: elección guardada, luego
+  navegador, luego inglés. `LocaleSync` cambia los textos, `lang` y el título.
+- El cambio manual va en el encabezado (`LanguageSelector`) y, a 900 px o menos, en el pie (`OtherLanguage`).
+- Un texto nuevo va en `en.ts` y en `es.ts`; una página nueva suma su título en `meta` y en `LocaleSync`.
+- Los scripts del `<head>` se escriben en una sola plantilla (ver `../docs/caminos.md`, 2026-12-28).
 
 ## Rutas /wa
 
@@ -238,9 +217,8 @@ npm run lint
 ## 🎨 Styling Conventions
 
 - Utilidades de Tailwind para layout; tokens de `globals.css` para color y tipografía.
-- Parte de las clases del sistema vive en `@layer components` y una utilidad la sobrescribe
-  (`.indent-step` cede ante `m-0`: usa `my-0 mr-0`). Otras van fuera de capa y ganan a la
-  utilidad (`.typing-dot` frente a `bg-*`: el color va en `style`).
+- Las clases compartidas viven en `@layer components` de `globals.css` y una utilidad las sobrescribe.
+  Las de una sola pantalla van en su propio archivo (`products.css`, `home.css`, `pages.css`, `chat.css`).
 - No hay `tailwind.config.ts`: Tailwind 4 se configura con `@theme` en `globals.css`.
 
 ## 🔄 State Management with Zustand
@@ -368,5 +346,5 @@ When adding new features:
 
 ---
 
-**Last Updated**: 2026-09-28
-**Version**: 2.0.0
+**Last Updated**: 2026-12-28
+**Version**: 4.0.0

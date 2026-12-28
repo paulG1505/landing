@@ -29,14 +29,20 @@ npm run dev     # local
 npm run build   # genera frontend/out, lo mismo que publica el CI
 ```
 
+Antes de abrir un PR, con el build hecho contra el simulador
+(`NEXT_PUBLIC_API_URL=http://127.0.0.1:8000 npm run build` y `node scripts/mock-chat-api.mjs`):
+
+```bash
+bash scripts/verify-landing.sh   # contenido del build: contacto, precios, privacidad, peso
+bash scripts/e2e-landing.sh      # recorrido en navegador; sale con error si algo falla
+node scripts/serve-out.mjs       # sirve frontend/out en :4173 con rutas limpias, como GitHub Pages
+```
+
 ## Chat de la web (change `chatbot-web-e9`)
 
 - Botón y panel en `frontend/shared/components/ui/chat/`; el panel es un chunk aparte que
   solo se descarga al hacer clic. La demo de un prospecto es `/demo#<nombre>-<sufijo>`; `/demo` sin hash muestra la galería de demos de sector.
-- La home tiene la demo embebida en `#demo` (`features/demo/components/HomeDemo.tsx`): cuatro
-  negocios de ejemplo con su conversación guionada y «Ahora pregúntele usted», que usa el mismo
-  `useConversation` contra el tenant `demo-sector-<sector>`. Con el simulador se prueba igual
-  (`limite`, `falla`, `lento`).
+- La home no tiene chat propio: enlaza a `/demo` y muestra el botón flotante: siempre en computadora, y después de los productos en el teléfono.
 - La única variable pública es `NEXT_PUBLIC_API_URL` (por defecto `http://127.0.0.1:8000` en
   desarrollo y `https://api.aiworks.lat` en el build). Se fija al construir, no al ejecutar.
 - Probar sin la API real, con el servidor simulado (Node puro):
@@ -59,6 +65,4 @@ cd frontend && npm run dev                # en otra terminal
 - La página `/privacidad` promete que no hay analítica ni cookies de seguimiento y describe lo
   que guarda el chat (30 días, IP solo como huella diaria). Cualquier función que guarde datos
   del visitante obliga a actualizarla.
-- Hoy el navegador guarda el idioma y, en la pestaña, la sesión del chat, si se cerró el aviso
-  del asistente y si ya se vio el amanecer (`aiworks-amanecer`). `/privacidad` lo cuenta así; el
-  RUC vive solo ahí, no en el pie.
+- Hoy el navegador guarda el idioma **solo si el visitante lo elige** y, en la pestaña, la sesión del chat. `/privacidad` lo cuenta así; el RUC vive solo ahí, no en el pie.
