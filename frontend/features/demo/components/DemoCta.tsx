@@ -10,20 +10,18 @@ interface Props {
 export function DemoCta({ href, locale }: Props) {
   const t = DEMO_PAGE_COPY[locale];
   return (
-    <div className="flex flex-col items-start gap-3">
+    <div className="demo-cta">
       <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${t.book} ${newTabNotice(locale)}`}
-        className="action action-primary min-h-11 !rounded-[4px]"
+        className="key"
       >
         {t.book}
       </a>
-      <p className="text-[0.9375rem] text-tinta-media">{t.bookNote}</p>
-      <p className="mt-3 max-w-[40ch] border-t border-regla pt-4 text-[0.875rem] leading-snug text-tinta-media">
-        {t.price}
-      </p>
+      <p className="small soft">{t.bookNote}</p>
+      <p className="small soft">{t.price}</p>
     </div>
   );
 }

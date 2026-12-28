@@ -38,6 +38,7 @@ interface DemoPageCopy {
     title: string;
     intro: string;
     sectorDescription: Record<DemoSector, string>;
+    sampleQuestion: Record<DemoSector, string>;
     open: string;
     askOwn: string;
     askOwnText: string;
@@ -72,7 +73,7 @@ export const DEMO_PAGE_COPY: Record<Locale, DemoPageCopy> = {
     book: 'Agendar diagnóstico de 15 minutos',
     bookShort: 'Agendar 15 min',
     bookNote: 'Sin costo. Le respondemos por WhatsApp.',
-    price: 'Instalación USD 169 + IVA (precio de fundador) · planes desde USD 49 + IVA al mes',
+    price: 'Instalación USD 169 + IVA (precio de fundador). Planes desde USD 49 + IVA al mes.',
     sectorMessageSubject: (business) => `${business} (empresa de ejemplo)`,
     disclaimer: {
       line: (name) => `Demostración independiente de AIworks. No es un canal oficial de ${name} ni está afiliada a ellos. No haga trámites, pagos ni reclamos aquí: use los canales oficiales de ${name}.`,
@@ -96,6 +97,12 @@ export const DEMO_PAGE_COPY: Record<Locale, DemoPageCopy> = {
         salud: 'Citas, especialidades, seguros y emergencias.',
         finanzas: 'Hacerse socio, créditos, ahorro y agencias.',
         logistica: 'Tarifas, plazos, rastreo por guía y recolección.',
+      },
+      sampleQuestion: {
+        comercio: '¿Tienen arroz de 5 kg?',
+        salud: '¿Hay citas para mañana?',
+        finanzas: '¿Qué necesito para abrir una cuenta?',
+        logistica: '¿Cuánto cuesta enviar una caja a Cuenca?',
       },
       open: 'Probar',
       askOwn: 'Pida la suya',
@@ -128,7 +135,7 @@ export const DEMO_PAGE_COPY: Record<Locale, DemoPageCopy> = {
     book: 'Book a 15-minute assessment',
     bookShort: 'Book 15 min',
     bookNote: 'No cost. We reply on WhatsApp.',
-    price: 'Setup USD 169 + VAT (founder price) · plans from USD 49 + VAT per month',
+    price: 'Setup USD 169 + VAT (founder price). Plans from USD 49 + VAT per month.',
     sectorMessageSubject: (business) => `${business} (example company)`,
     disclaimer: {
       line: (name) => `Independent AIworks demo. It is not an official channel of ${name} and is not affiliated with them. Do not make transactions, payments or complaints here: use the official channels of ${name}.`,
@@ -152,6 +159,12 @@ export const DEMO_PAGE_COPY: Record<Locale, DemoPageCopy> = {
         salud: 'Appointments, specialties, insurance and emergencies.',
         finanzas: 'Becoming a member, loans, savings and branches.',
         logistica: 'Rates, delivery times, tracking by waybill and pickup.',
+      },
+      sampleQuestion: {
+        comercio: 'Do you have 5 kg bags of rice?',
+        salud: 'Any appointments tomorrow?',
+        finanzas: 'What do I need to open an account?',
+        logistica: 'How much to ship a box to Cuenca?',
       },
       open: 'Try it',
       askOwn: 'Ask for yours',

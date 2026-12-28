@@ -1,9 +1,8 @@
-import Script from 'next/script';
 import { SITE_URL } from '@/shared/constants/site';
 import { CONTACT_INFO } from '@/shared/constants';
-import { es } from '@/shared/lib/i18n/translations/es';
+import { en } from '@/shared/lib/i18n/translations/en';
 
-// Only declare what the visible page says.
+// Only declare what the visible page says. Plain scripts, so the data is in the static HTML.
 export function StructuredData() {
   const organization = {
     '@context': 'https://schema.org',
@@ -12,7 +11,7 @@ export function StructuredData() {
     url: SITE_URL,
     logo: `${SITE_URL}/og-image.png`,
     description:
-      'Consultora de software que automatiza procesos de back office con inteligencia artificial, con revisión humana y registro auditable de cada decisión.',
+      'Builds products with AI from Quito: a WhatsApp assistant for businesses and custom systems.',
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'EC',
@@ -32,23 +31,23 @@ export function StructuredData() {
   const service = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: 'Desarrollo de software con inteligencia artificial',
+    serviceType: 'AI product development',
     provider: { '@type': 'Organization', name: 'AIworks', url: SITE_URL },
     areaServed: { '@type': 'Country', name: 'Ecuador' },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Qué construimos',
+      name: 'What we build',
       itemListElement: [
-        ...es.painPoints.serviceNames.map((name) => ({
+        ...[en.products.bank, en.products.invoices].map(({ name }) => ({
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name },
         })),
         {
           '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: 'Asistente de WhatsApp' },
+          itemOffered: { '@type': 'Service', name: en.products.assistant.name },
           price: '169',
           priceCurrency: 'USD',
-          description: 'Instalación de fundador, más IVA',
+          description: 'Founder setup price, plus VAT',
         },
       ],
     },
@@ -56,18 +55,13 @@ export function StructuredData() {
 
   return (
     <>
-      <Script
-        id="ld-organizacion"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
-      />
-      <Script
-        id="ld-servicio"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }}
-      />
+      {[organization, service].map((data) => (
+        <script
+          key={data['@type']}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
+        />
+      ))}
     </>
   );
 }

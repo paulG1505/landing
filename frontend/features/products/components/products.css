@@ -1,0 +1,491 @@
+/* Four shapes, one family. Every shape has a place in the family (--f*) and a place of its own (--e*),
+   both in fractions of the square stage, so the same rules draw them at any size. */
+.products {
+  --s: min(46vw, 72svh);
+}
+.shape {
+  position: relative;
+  overflow: hidden;
+  width: calc(var(--ew) * var(--s));
+  height: calc(var(--eh) * var(--s));
+  border-radius: var(--er);
+}
+.shape-chat {
+  --fx: 0; --fy: 0; --fw: 0.52; --fh: 0.62;
+  --ex: 0.18; --ey: 0; --ew: 0.64; --eh: 1;
+  --er: calc(var(--s) * 0.09) calc(var(--s) * 0.09) calc(var(--s) * 0.09) calc(var(--s) * 0.016);
+  background: var(--marca);
+  color: #FFFFFF;
+}
+.shape-sheet {
+  --fx: 0.56; --fy: 0; --fw: 0.44; --fh: 0.32;
+  --ex: 0; --ey: 0.13; --ew: 1; --eh: 0.74;
+  --er: calc(var(--s) * 0.03);
+  background: var(--tinta);
+  color: #FFFFFF;
+}
+.shape-page {
+  --fx: 0.56; --fy: 0.36; --fw: 0.44; --fh: 0.64;
+  --ex: 0.15; --ey: 0; --ew: 0.7; --eh: 1;
+  --er: calc(var(--s) * 0.03);
+  background: var(--niebla);
+}
+.shape-pill {
+  --fx: 0; --fy: 0.66; --fw: 0.52; --fh: 0.34;
+  --ex: 0; --ey: 0.41; --ew: 1; --eh: 0.18;
+  --er: calc(var(--s) * 0.17);
+  background: var(--agua);
+}
+.shape-name {
+  display: none;
+}
+.shape-body {
+  position: absolute;
+  inset: 0;
+}
+.product :is(h1, h2):focus {
+  outline: none;
+}
+
+/* ---------- Stacked: no JavaScript, short windows, reduced motion ---------- */
+
+html:not(.pinned) .products {
+  padding-top: var(--header-h);
+}
+html:not(.pinned) .product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--s);
+  gap: 8px 5vw;
+  align-items: center;
+  padding: clamp(48px, 9svh, 96px) var(--gutter);
+  scroll-margin-top: var(--header-h);
+}
+html:not(.pinned) .product .shape {
+  justify-self: center;
+}
+/* The type has a minimum size: on a narrow screen the shape grows instead of cutting it. */
+html:not(.pinned) :is(.shape-chat, .shape-sheet, .shape-page) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: auto;
+  min-height: calc(var(--eh) * var(--s));
+}
+html:not(.pinned) :is(.shape-chat, .shape-sheet, .shape-page) .shape-body {
+  position: static;
+}
+html:not(.pinned) .product-note {
+  grid-column: 2;
+  justify-self: end;
+}
+
+/* ---------- Pinned: one screen, the scroll picks the product ---------- */
+/* The products that are off stay in the accessibility tree and the tab order: focus brings their step. */
+
+html.pinned .products {
+  height: 560svh;
+}
+html.pinned .products-pin {
+  /* Room for the chat button at the right edge. */
+  --side: max(var(--gutter), 88px);
+  --sx: calc(100% - var(--side) - var(--s));
+  --sy: calc((100svh + var(--header-h) - var(--s)) / 2);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+html.pinned .product {
+  display: contents;
+}
+html.pinned .product-copy {
+  position: absolute;
+  top: var(--header-h);
+  bottom: 0;
+  left: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: calc(100% - var(--gutter) - var(--side) - var(--s) - 5vw);
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 14px;
+  transition: opacity 0.25s, translate 0.25s;
+}
+html.pinned .product[data-on] .product-copy {
+  opacity: 1;
+  pointer-events: auto;
+  translate: 0 0;
+  transition: opacity 0.6s 0.3s, translate 0.8s 0.3s var(--out);
+}
+html.pinned .shape {
+  position: absolute;
+  left: calc(var(--sx) + var(--fx) * var(--s));
+  top: calc(var(--sy) + var(--fy) * var(--s));
+  width: calc(var(--fw) * var(--s));
+  height: calc(var(--fh) * var(--s));
+  opacity: 0;
+  pointer-events: none;
+  scale: 0.82;
+  transition:
+    left 0.9s var(--morph),
+    top 0.9s var(--morph),
+    width 0.9s var(--morph),
+    height 0.9s var(--morph),
+    scale 0.9s var(--morph),
+    opacity 0.45s;
+}
+html.pinned [data-step='0'] .shape,
+html.pinned .product[data-on] .shape {
+  z-index: 1;
+  opacity: 1;
+  pointer-events: auto;
+  scale: 1;
+}
+html.pinned .product[data-on] .shape {
+  z-index: 2;
+  left: calc(var(--sx) + var(--ex) * var(--s));
+  top: calc(var(--sy) + var(--ey) * var(--s));
+  width: calc(var(--ew) * var(--s));
+  height: calc(var(--eh) * var(--s));
+}
+/* Everything starts as one stroke, like a cursor waiting for an idea. */
+html.pinned .shape {
+  animation: open 0.9s 0.25s var(--morph) backwards;
+}
+@keyframes open {
+  from {
+    left: calc(var(--sx) + 0.496 * var(--s));
+    top: calc(var(--sy) + 0.42 * var(--s));
+    width: calc(0.008 * var(--s));
+    height: calc(0.16 * var(--s));
+    background: var(--marca);
+  }
+}
+html.pinned .shape-name {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--s) * 0.04);
+  color: inherit;
+  font-size: max(14px, calc(var(--s) * 0.028));
+  line-height: 1.2;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s, visibility 0s 0.15s;
+}
+html.pinned .shape-pill .shape-name {
+  align-items: center;
+  justify-content: center;
+}
+html.pinned [data-step='0'] .shape-name {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s 0.5s, visibility 0s 0.5s;
+  animation: appear 0.4s 1s backwards;
+}
+@media (hover: hover) {
+  html.pinned [data-step='0'] .shape:has(.shape-name:hover) {
+    scale: 1.02;
+    transition-duration: 0.3s;
+  }
+}
+.shape-name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.shape-name:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -10px;
+}
+html.pinned .shape-body {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+html.pinned .product[data-on] .shape-body {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.4s 0.6s;
+}
+html.pinned .product-note {
+  position: absolute;
+  top: calc(var(--sy) + var(--s) + 12px);
+  right: var(--side);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+html.pinned .product[data-on] .product-note {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.4s 0.6s;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.product-copy .lede {
+  max-width: 24em;
+  margin-top: 26px;
+}
+.product-copy .actions {
+  margin-top: 36px;
+}
+.product-note {
+  margin: 0;
+}
+
+/* ---------- What each shape holds ---------- */
+
+.talk {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(var(--s) * 0.022);
+  height: 100%;
+  margin: 0;
+  padding: calc(var(--s) * 0.08) calc(var(--s) * 0.06);
+  font-size: max(14px, calc(var(--s) * 0.029));
+  line-height: 1.35;
+  list-style: none;
+}
+.talk li {
+  align-self: flex-start;
+  max-width: 82%;
+  padding: 0.7em 1.05em;
+  border-radius: 1.3em 1.3em 1.3em 0.3em;
+  background: #FFFFFF;
+  color: var(--tinta);
+}
+.talk .talk-reply {
+  align-self: flex-end;
+  border-radius: 1.3em 1.3em 0.3em 1.3em;
+  background: var(--agua);
+}
+html.pinned .talk li {
+  opacity: 0;
+  translate: 0 10px;
+}
+html.pinned .product[data-on] .talk li {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.35s calc(0.8s + var(--i) * 0.55s),
+    translate 0.5s calc(0.8s + var(--i) * 0.55s) var(--out);
+}
+
+.match {
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--s) * 0.04) calc(var(--s) * 0.06);
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #C6D5D6;
+  font-size: max(13px, calc(var(--s) * 0.027));
+  text-align: left;
+}
+.match th {
+  color: #9DB1B4;
+  font-weight: 400;
+}
+.match :is(th, td):last-child {
+  text-align: right;
+}
+.match-line {
+  width: 16%;
+}
+.match-line::before {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--agua);
+  transform-origin: left;
+}
+html.pinned .match-line::before {
+  scale: 0 1;
+}
+html.pinned .product[data-on] .match-line::before {
+  scale: 1 1;
+  transition: scale 0.5s calc(0.9s + var(--i) * 0.14s) var(--morph);
+}
+.match-pending {
+  color: #FFFFFF;
+}
+
+.sheet {
+  padding: calc(var(--s) * 0.08) calc(var(--s) * 0.07);
+  font-size: max(13px, calc(var(--s) * 0.027));
+}
+.sheet p {
+  margin: 0;
+}
+.sheet .sheet-title {
+  margin-bottom: calc(var(--s) * 0.04);
+  font-size: max(20px, calc(var(--s) * 0.054));
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.sheet dl {
+  margin: 0 0 calc(var(--s) * 0.045);
+}
+.sheet dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(var(--s) * 0.022) 0;
+  border-bottom: 1px solid var(--regla);
+}
+.sheet dt {
+  color: var(--tinta-media);
+}
+.sheet dd {
+  margin: 0;
+  font-weight: 500;
+}
+.sheet dd span {
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background: linear-gradient(var(--agua), var(--agua)) no-repeat 0 0 / 100% 100%;
+}
+html.pinned .sheet dd span {
+  background-size: 0 100%;
+}
+html.pinned .product[data-on] .sheet dd span {
+  background-size: 100% 100%;
+  transition: background-size 0.45s calc(0.9s + var(--i) * 0.18s) var(--morph);
+}
+
+.idea-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 0 calc(var(--s) * 0.03) 0 calc(var(--s) * 0.06);
+}
+.idea-form input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  font-size: max(16px, calc(var(--s) * 0.034));
+  text-overflow: ellipsis;
+  outline: none;
+}
+.idea-form input::placeholder {
+  color: #24474D; /* 6.2:1 on --agua */
+  opacity: 1;
+}
+.idea-form button {
+  flex: none;
+  height: clamp(44px, calc(var(--s) * 0.11), 68px);
+  padding: 0 max(18px, calc(var(--s) * 0.042));
+  border: 0;
+  border-radius: 34px;
+  background: var(--tinta);
+  color: #FFFFFF;
+  font: inherit;
+  font-size: max(15px, calc(var(--s) * 0.027));
+  cursor: pointer;
+  transition: background-color 0.18s var(--out);
+}
+.idea-form button:hover {
+  background: var(--marca-honda);
+}
+.shape-pill:has(input:focus-visible) {
+  outline: 3px solid var(--tinta);
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .products {
+    --s: min(calc(100vw - 2 * var(--gutter)), 41svh);
+  }
+  html.pinned .products-pin {
+    --sx: calc((100% - var(--s)) / 2);
+    --sy: calc(100svh - var(--s) - 48px);
+  }
+  html.pinned .product-copy {
+    top: calc(var(--header-h) + 2svh);
+    bottom: auto;
+    justify-content: flex-start;
+    width: calc(100% - 2 * var(--gutter));
+  }
+  html.pinned .product-note {
+    right: var(--gutter);
+    top: calc(var(--sy) + var(--s) + 10px);
+  }
+  /* The family stays square; one product alone takes the width of the phone. */
+  html.pinned .product[data-on] .shape {
+    left: var(--gutter);
+    width: calc(100% - 2 * var(--gutter));
+  }
+  .shape-pill {
+    --ey: 0.1;
+    --eh: 0.2;
+  }
+  .product-hero .text-link {
+    display: none;
+  }
+  .talk {
+    gap: 7px;
+    padding: 16px 18px;
+  }
+  .sheet {
+    padding: 18px 22px;
+  }
+  .idea-form {
+    padding: 0 8px 0 20px;
+  }
+  .product-copy .title-xl {
+    font-size: clamp(32px, min(11vw, 6.2svh), 64px);
+  }
+  .product-copy .title-l {
+    font-size: clamp(28px, min(8.8vw, 5.2svh), 52px);
+  }
+  .product-copy .lede {
+    margin-top: 2svh;
+    font-size: clamp(16px, 2.2svh, 22px);
+  }
+  .product-copy .actions {
+    gap: 8px 24px;
+    margin-top: 2.4svh;
+  }
+  .product-copy .key {
+    min-height: 48px;
+  }
+  html:not(.pinned) .product {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  html:not(.pinned) .product-note {
+    grid-column: 1;
+    margin-top: -16px;
+  }
+  html:not(.pinned) .products {
+    --s: min(calc(100vw - 2 * var(--gutter)), 420px);
+  }
+}
+html:not(.pinned) .shape-pill {
+  height: max(64px, calc(var(--eh) * var(--s)));
+}
+
+@media (forced-colors: active) {
+  .shape,
+  .idea-form button {
+    border: 1px solid;
+  }
+  .match-line::before {
+    height: 0;
+    border-top: 1px solid CanvasText;
+  }
+}

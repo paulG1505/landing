@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useId, type FormEvent, type KeyboardEvent, type RefObject } from 'react';
-import { ArrowUp } from 'lucide-react';
 
 export const COUNTER_THRESHOLD = 300;
 const MAX_FIELD_HEIGHT = 132;
@@ -61,14 +60,11 @@ export function Composer({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="px-4 pb-4 pt-3 sm:px-5">
-      <div
-        id={hintId}
-        className={`flex items-center justify-between gap-4 text-[0.8125rem] text-tinta-media ${hasHint ? 'mb-2' : 'sr-only'}`}
-      >
+    <form onSubmit={handleSubmit} className="chat-form">
+      <div id={hintId} className={hasHint ? 'chat-hint' : 'sr-only'}>
         <p role="status">{hint}</p>
         {showCounter && (
-          <p className={`tabular ml-auto ${maxChars - value.length <= 50 ? 'text-tinta' : ''}`}>
+          <p className={`ml-auto ${maxChars - value.length <= 50 ? 'font-semibold text-tinta' : ''}`}>
             <span className="sr-only">{charactersLabel(value.length, maxChars)}</span>
             <span aria-hidden="true">
               {value.length}/{maxChars.toLocaleString('es-EC')}
@@ -76,30 +72,29 @@ export function Composer({
           </p>
         )}
       </div>
-      <div className="flex items-end gap-1 rounded-[4px] border border-[var(--regla-arena)] bg-papel pl-3.5 pr-1 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-marca">
-        <label htmlFor={fieldId} className="sr-only">
-          {fieldLabel}
-        </label>
-        <textarea
-          id={fieldId}
-          ref={fieldRef}
-          rows={1}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder={placeholder}
-          aria-describedby={hasHint ? hintId : undefined}
-          maxLength={maxChars}
-          disabled={disabled}
-          className="chat-field block max-h-[132px] min-h-11 w-full resize-none bg-transparent py-3 text-[1rem] leading-snug text-tinta outline-none placeholder:text-tinta-media disabled:cursor-not-allowed"
-        />
-        <button
-          type="submit"
-          disabled={!canSend}
-          aria-label={sendLabel}
-          className="mb-1 grid size-11 shrink-0 cursor-pointer place-items-center rounded-[4px] bg-[var(--boton)] text-[var(--sobre-boton)] transition-colors duration-150 hover:bg-[var(--boton-hover)] disabled:cursor-not-allowed disabled:bg-arena disabled:text-tinta-media"
-        >
-          <ArrowUp className="size-5" strokeWidth={2} aria-hidden="true" />
+      <div className="chat-entry">
+        <div className="chat-box">
+          <label htmlFor={fieldId} className="sr-only">
+            {fieldLabel}
+          </label>
+          <textarea
+            id={fieldId}
+            ref={fieldRef}
+            rows={1}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder={placeholder}
+            aria-describedby={hasHint ? hintId : undefined}
+            maxLength={maxChars}
+            disabled={disabled}
+            className="chat-field"
+          />
+        </div>
+        <button type="submit" disabled={!canSend} aria-label={sendLabel} className="key chat-send">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" />
+          </svg>
         </button>
       </div>
     </form>

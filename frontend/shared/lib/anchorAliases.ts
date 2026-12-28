@@ -6,8 +6,9 @@ export type AnchorTarget =
 const ALIASES: Record<string, AnchorTarget> = {
   procesos: { kind: 'section', id: 'servicios' },
   ejemplos: { kind: 'section', id: 'servicios' },
-  porque: { kind: 'section', id: 'demo' },
-  demos: { kind: 'section', id: 'demo' },
+  porque: { kind: 'page', path: '/demo' },
+  demos: { kind: 'page', path: '/demo' },
+  demo: { kind: 'page', path: '/demo' },
   proceso: { kind: 'page', path: '/como-trabajamos' },
   preguntas: { kind: 'page', path: '/preguntas' },
 };

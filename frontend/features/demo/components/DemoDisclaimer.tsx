@@ -27,18 +27,17 @@ export function DemoDisclaimerDetail({ name, source, consulted, takedownHref, lo
   const consultedDate = formatConsulted(consulted);
   const host = source ? displayHost(source) : null;
   return (
-    <div className="w-full">
+    <div className="demo-disclosure">
       <button
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[0.9375rem] font-medium text-tinta underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
+        className="text-link demo-toggle"
       >
-        <span aria-hidden="true">ⓘ</span>
         {d.toggle}
       </button>
-      <div id={panelId} hidden={!open} className="mt-1 flex max-w-[36ch] flex-col gap-3 text-[0.9375rem] leading-snug text-tinta-media">
+      <div id={panelId} hidden={!open} className="demo-disclosure-panel small soft">
         <p>
           {d.sourceBefore}{' '}
           {source && host ? (
@@ -47,7 +46,7 @@ export function DemoDisclaimerDetail({ name, source, consulted, takedownHref, lo
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${host} ${newTabNotice(locale)}`}
-              className="link font-medium text-tinta"
+              className="text-link chat-inline-link"
             >
               {host}
             </a>
@@ -65,7 +64,7 @@ export function DemoDisclaimerDetail({ name, source, consulted, takedownHref, lo
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${d.takedownAction} ${newTabNotice(locale)}`}
-          className="action action-outline min-h-11 !rounded-[4px] self-start"
+          className="chat-ghost"
         >
           {d.takedownAction}
         </a>

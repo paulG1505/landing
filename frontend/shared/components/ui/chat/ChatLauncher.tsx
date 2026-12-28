@@ -3,28 +3,17 @@
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
 import { useTranslation } from '@/shared/hooks/useTranslation';
 import { useUIStore } from '@/shared/store/useUIStore';
-import { LauncherCloud } from './LauncherCloud';
-import { RobotIcon } from './RobotIcon';
-import { LAUNCHER_COPY } from './launcherCopy';
-import {
-  MOBILE_QUERY,
-  getSessionStorage,
-  isLauncherHidden,
-  isLauncherRoute,
-  planCloud,
-  readCloudDismissed,
-  writeCloudDismissed,
-  type CtaPosition,
-} from './launcherState';
+import '@/app/chat.css';
+import { AssistantMark } from './AssistantMark';
+import { LAUNCHER_LABEL } from './launcherCopy';
+import { isLauncherHidden, isLauncherRoute, type CtaPosition } from './launcherState';
 
 const ChatPanel = dynamic(() => import('./ChatPanel'), { ssr: false });
 
 export function ChatLauncher() {
   const { locale } = useTranslation();
-  const copy = LAUNCHER_COPY[locale];
   const pathname = usePathname();
   const isOpen = useUIStore((s) => s.isChatOpen);
   const openChat = useUIStore((s) => s.openChat);
@@ -34,9 +23,6 @@ export function ChatLauncher() {
   const chatOpener = useUIStore((s) => s.chatOpener);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
-  const isMobile = useMediaQuery(MOBILE_QUERY);
-  const [cloudVisible, setCloudVisible] = useState(false);
-  if (isOpen && cloudVisible) setCloudVisible(false);
 
   useEffect(() => {
     if (wasOpen.current && !isOpen) {
@@ -47,9 +33,17 @@ export function ChatLauncher() {
     wasOpen.current = isOpen;
   }, [isOpen, chatOpener]);
 
+  const [isPhone, setIsPhone] = useState(true);
   useEffect(() => {
-    if (isOpen) writeCloudDismissed(getSessionStorage());
-  }, [isOpen]);
+    const phone = window.matchMedia('(max-width: 900px)');
+    const update = () => setIsPhone(phone.matches);
+    const frame = requestAnimationFrame(update);
+    phone.addEventListener('change', update);
+    return () => {
+      cancelAnimationFrame(frame);
+      phone.removeEventListener('change', update);
+    };
+  }, []);
 
   const [ctaReport, setCtaReport] = useState<{ path: string | null; position: CtaPosition }>({
     path: null,
@@ -58,69 +52,51 @@ export function ChatLauncher() {
   const ctaPosition = ctaReport.path === pathname ? ctaReport.position : 'unknown';
   useEffect(() => {
     const report = (position: CtaPosition) => setCtaReport({ path: pathname, position });
-    const cta = document.getElementById('assistant-cta');
-    if (!cta || typeof IntersectionObserver === 'undefined') {
+    // On a phone the products fill the width, and the launcher would cover them.
+    const covered = isPhone ? [...document.querySelectorAll('[data-hides-launcher]')] : [];
+    if (covered.length === 0 || typeof IntersectionObserver === 'undefined') {
       const frame = requestAnimationFrame(() => report('off-screen'));
       return () => cancelAnimationFrame(frame);
     }
-    const io = new IntersectionObserver(([e]) => report(e.isIntersecting ? 'on-screen' : 'off-screen'), { threshold: 0.1 });
-    io.observe(cta);
+    const onScreen = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) onScreen.add(target);
+          else onScreen.delete(target);
+        }
+        report(onScreen.size > 0 ? 'on-screen' : 'off-screen');
+      },
+      { rootMargin: '-15% 0px 0px 0px' },
+    );
+    covered.forEach((element) => io.observe(element));
     return () => io.disconnect();
-  }, [pathname]);
+  }, [pathname, isPhone]);
 
   const routeEnabled = isLauncherRoute(pathname);
   const hidden = isLauncherHidden({ isOpen, ctaPosition });
-  if (hidden && cloudVisible) setCloudVisible(false);
-  useEffect(() => {
-    if (!routeEnabled || hidden) return;
-    const plan = planCloud({ dismissed: readCloudDismissed(getSessionStorage()), isMobile });
-    if (!plan) return;
-    const timers = [setTimeout(() => setCloudVisible(true), plan.showAfterMs)];
-    if (plan.autoHideAfterMs !== null) {
-      timers.push(
-        setTimeout(() => {
-          writeCloudDismissed(getSessionStorage());
-          setCloudVisible(false);
-        }, plan.showAfterMs + plan.autoHideAfterMs)
-      );
-    }
-    return () => timers.forEach(clearTimeout);
-  }, [routeEnabled, hidden, isMobile]);
 
   if (!routeEnabled) return null;
-
-  const dismissCloud = () => {
-    writeCloudDismissed(getSessionStorage());
-    setCloudVisible(false);
-    buttonRef.current?.focus();
-  };
 
   return (
     <>
       <div
-        className={`fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] right-5 z-40 flex items-end gap-2 lg:bottom-8 lg:right-8 ${
+        className={`fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] right-5 z-40 ${
           hidden ? 'invisible' : ''
         }`}
         aria-hidden={ctaPosition !== 'off-screen' && !isOpen ? true : undefined}
       >
-        {cloudVisible && !hidden && (
-          <LauncherCloud copy={copy} onOpen={openChat} onDismiss={dismissCloud} />
-        )}
         <button
           ref={buttonRef}
           type="button"
           onClick={openChat}
-          aria-label={copy.openChat}
+          aria-label={LAUNCHER_LABEL[locale]}
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           tabIndex={ctaPosition !== 'off-screen' && !isOpen ? -1 : undefined}
-          className="relative flex h-[52px] w-[52px] shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-marca bg-papel text-marca"
+          className="chat-launcher"
         >
-          <RobotIcon className="h-7 w-7" />
-          <span
-            aria-hidden="true"
-            className="absolute -right-0.5 -top-0.5 h-[11px] w-[11px] rounded-full border-2 border-papel bg-marca"
-          />
+          <AssistantMark />
         </button>
       </div>
       {loaded && <ChatPanel isOpen={isOpen} onClose={closeChat} />}

@@ -1,44 +1,46 @@
 'use client';
 
+import { useTranslation } from '@/shared/hooks/useTranslation';
 import { useLanguageStore } from '@/shared/store/useLanguageStore';
 import type { Locale } from '@/shared/lib/i18n/translations';
-import { cn } from '@/shared/lib/utils';
 
-const LANGUAGES: { code: Locale; label: string; name: string }[] = [
-  { code: 'es', label: 'ES', name: 'Español' },
-  { code: 'en', label: 'EN', name: 'English' },
+const LANGUAGES: { code: Locale; name: string }[] = [
+  { code: 'en', name: 'English' },
+  { code: 'es', name: 'Español' },
 ];
 
 export function LanguageSelector() {
-  const { locale, setLocale } = useLanguageStore();
+  const { t, locale } = useTranslation();
+  const setLocale = useLanguageStore((state) => state.setLocale);
 
   return (
-    <div
-      role="group"
-      aria-label={locale === 'en' ? 'Language' : 'Idioma'}
-      className="flex items-center font-mono text-sm text-[var(--c-media)]"
-    >
-      {LANGUAGES.map((lang, index) => {
-        const active = locale === lang.code;
-        return (
-          <span key={lang.code} className="flex items-center">
-            {index > 0 && <span aria-hidden="true">·</span>}
-            <button
-              type="button"
-              lang={lang.code}
-              onClick={() => setLocale(lang.code)}
-              aria-pressed={active}
-              aria-label={lang.name}
-              className={cn(
-                'inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center',
-                active ? 'text-[var(--c-texto)]' : 'hover:text-[var(--c-texto)]',
-              )}
-            >
-              {lang.label}
-            </button>
-          </span>
-        );
-      })}
+    <div role="group" aria-label={t.header.languageLabel} className="language site-nav-wide">
+      {LANGUAGES.map(({ code, name }) => (
+        <button
+          key={code}
+          type="button"
+          lang={code}
+          title={name}
+          aria-label={`${code.toUpperCase()}, ${name}`}
+          aria-pressed={locale === code}
+          onClick={() => setLocale(code)}
+        >
+          {code.toUpperCase()}
+        </button>
+      ))}
     </div>
+  );
+}
+
+/** On a phone the browser's language is nearly always right, so the way out is one quiet link in the footer. */
+export function OtherLanguage() {
+  const { locale } = useTranslation();
+  const setLocale = useLanguageStore((state) => state.setLocale);
+  const other = LANGUAGES.find(({ code }) => code !== locale) ?? LANGUAGES[0];
+
+  return (
+    <button type="button" lang={other.code} onClick={() => setLocale(other.code)} className="plain-link other-language">
+      {other.name}
+    </button>
   );
 }

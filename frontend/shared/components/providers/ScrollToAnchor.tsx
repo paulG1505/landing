@@ -15,7 +15,7 @@ export function ScrollToAnchor() {
       const seek = () => {
         const target = document.getElementById(id);
         if (target) {
-          target.scrollIntoView({ behavior: 'auto', block: 'start' });
+          target.scrollIntoView({ behavior: 'instant', block: 'start' });
           return;
         }
         if (performance.now() - startedAt < MAX_WAIT_MS) frame = requestAnimationFrame(seek);

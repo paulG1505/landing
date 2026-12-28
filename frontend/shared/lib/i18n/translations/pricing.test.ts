@@ -69,3 +69,16 @@ test('price figure is the number in the amount', () => {
     }
   }
 });
+
+test('the big figure is the amount that is read aloud', () => {
+  for (const { pricing } of [es, en]) {
+    for (const item of pricing.items) assert.equal(item.figure, item.amount.match(/\d+/)?.[0]);
+  }
+});
+
+test('only the growth plan offers appointments', () => {
+  assert.match(es.pricing.items[1].line, /No agenda citas/);
+  assert.match(en.pricing.items[1].line, /No appointments/);
+  assert.match(es.pricing.items[2].line, /agenda de citas/);
+  assert.match(en.pricing.items[2].line, /appointments in Google Calendar/);
+});

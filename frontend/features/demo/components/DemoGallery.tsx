@@ -11,44 +11,36 @@ interface Props {
 export function DemoGallery({ askOwnHref, locale }: Props) {
   const t = DEMO_PAGE_COPY[locale];
   return (
-    <div className="max-w-[48rem]">
-      <h1 className="heading">{t.gallery.title}</h1>
-      <p className="mt-6 max-w-[56ch] text-tinta-media">{t.gallery.intro}</p>
+    <div className="page">
+      <div className="demo-gallery-top">
+        <h1 className="title title-l">{t.gallery.title}</h1>
+        <p className="lede soft">{t.gallery.intro}</p>
+      </div>
 
-      <ul className="mt-12 border-t border-regla">
+      <ul className="demo-list">
         {SECTOR_DEMOS.map((demo) => (
-          <li key={demo.slug} className="border-b border-regla">
-            <a
-              href={`#${demo.slug}`}
-              className="group flex min-h-11 items-center justify-between gap-6 py-6 transition-colors duration-150"
-            >
-              <span className="min-w-0">
-                <span className="tabular block text-[0.8125rem] uppercase tracking-[0.08em] text-tinta-media">
-                  {t.sectorLabel[demo.sector]}
-                </span>
-                <span className="mt-1 block font-display text-[1.375rem] font-semibold leading-tight text-tinta group-hover:text-marca">
-                  {demo.businessName}
-                </span>
-                <span className="mt-1.5 block text-[0.9375rem] leading-snug text-tinta-media">
-                  {t.gallery.sectorDescription[demo.sector]}
-                </span>
+          <li key={demo.slug}>
+            <a href={`#${demo.slug}`} className="demo-row">
+              <span className="demo-row-sector title title-m">{t.sectorLabel[demo.sector]}</span>
+              <span className="demo-row-who">
+                <span className="demo-row-name">{demo.businessName}</span>
+                <span className="small soft">{t.gallery.sectorDescription[demo.sector]}</span>
               </span>
-              <span className="shrink-0 text-[0.9375rem] font-medium text-marca underline decoration-1 underline-offset-4">
-                {t.gallery.open}
-              </span>
+              <span className="demo-row-ask bubble bubble-customer">{t.gallery.sampleQuestion[demo.sector]}</span>
+              <span className="demo-row-open text-link">{t.gallery.open}</span>
             </a>
           </li>
         ))}
       </ul>
 
-      <div className="mt-12 flex flex-col items-start gap-5">
-        <p className="max-w-[48ch] text-[1.1875rem] leading-snug text-tinta">{t.gallery.askOwnText}</p>
+      <div className="demo-own">
+        <p className="title title-s">{t.gallery.askOwnText}</p>
         <a
           href={askOwnHref}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${t.gallery.askOwn} ${newTabNotice(locale)}`}
-          className="action action-primary min-h-11 !rounded-[4px]"
+          className="key"
         >
           {t.gallery.askOwn}
         </a>

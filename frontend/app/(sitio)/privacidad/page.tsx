@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { PrivacyPolicy } from '@/features/legal/components/PrivacyPolicy';
 import { SITE_URL } from '@/shared/constants/site';
+import { en } from '@/shared/lib/i18n/translations/en';
+import '../../pages.css';
 
 export const metadata: Metadata = {
-  title: 'Política de privacidad',
+  title: en.legal.privacy.title,
   description:
-    'Qué datos personales recibe AIworks por WhatsApp y correo, para qué los usa y cómo ejercer sus derechos según la LOPDP del Ecuador.',
+    "Which personal data AIworks receives, what it is used for and how to exercise your rights under Ecuador's data protection law.",
   alternates: { canonical: `${SITE_URL}/privacidad` },
 };
 

@@ -4,13 +4,13 @@ export const dynamic = 'force-static';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'AIworks - Soluciones de IA',
+    name: 'AIworks',
     short_name: 'AIworks',
-    description: 'Transformamos tus datos en decisiones automatizadas con IA',
+    description: 'We build products with AI',
     start_url: '/',
     display: 'standalone',
-    background_color: '#F7F6F3',
-    theme_color: '#F7F6F3',
+    background_color: '#FFFFFF',
+    theme_color: '#0B6571',
     icons: [
       {
         src: '/icon-192.png',
