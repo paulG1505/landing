@@ -3,25 +3,33 @@
 import Link from 'next/link';
 import { CONTACT_INFO } from '@/shared/constants';
 import { useTranslation } from '@/shared/hooks/useTranslation';
+import { parseRichText } from '@/shared/lib/richText';
+import { newTabNotice } from '@/shared/lib/whatsapp';
 
 export function PrivacyPolicy() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const p = t.legal.privacy;
 
   const withLinks = (text: string) =>
-    text.split(/(\{email\}|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
-      if (part === '{email}') {
+    parseRichText(text).map((segment, i) => {
+      if (segment.kind === 'text') return segment.text;
+      if (segment.kind === 'email') {
         return (
           <a key={i} href={`mailto:${CONTACT_INFO.email}`} className="text-link text-tinta">
             {CONTACT_INFO.email}
           </a>
         );
       }
-      const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
-      if (!link) return part;
       return (
-        <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-link text-tinta">
-          {link[1]}
+        <a
+          key={i}
+          href={segment.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${segment.text} ${newTabNotice(locale)}`}
+          className="text-link text-tinta"
+        >
+          {segment.text}
         </a>
       );
     });
