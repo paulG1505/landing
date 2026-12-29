@@ -36,7 +36,7 @@ export interface ChatCopy {
 export const CHAT_COPY: Record<Locale, ChatCopy> = {
   es: {
     title: 'AIworks',
-    status: 'Asistente de IA · en línea',
+    status: 'Asistente de IA, en línea',
     close: 'Cerrar el chat',
     welcome:
       'Hola, soy el asistente de AIworks. Le cuento qué construimos, cuánto cuesta y, si quiere, le ayudo a agendar una llamada.',
@@ -75,7 +75,7 @@ export const CHAT_COPY: Record<Locale, ChatCopy> = {
   },
   en: {
     title: 'AIworks',
-    status: 'AI assistant · online',
+    status: 'AI assistant, online',
     close: 'Close the chat',
     welcome:
       "Hi, I'm the AIworks assistant. I can tell you what we build, what it costs and, if you like, help you book a call.",
@@ -125,7 +125,7 @@ export const DEMO_COPY: Record<
   es: {
     prospectWelcome: (business) =>
       `Soy un asistente de demostración de AIworks que responde con la información pública de ${business}. ¿En qué le puedo ayudar?`,
-    prospectStatus: 'Asistente de IA · demostración',
+    prospectStatus: 'Asistente de IA, demostración',
     welcome: (business) => `Hola, le habla el asistente de ${business}. ¿En qué le puedo ayudar?`,
     suggestions: [
       '¿Qué productos o servicios ofrecen?',
@@ -136,7 +136,7 @@ export const DEMO_COPY: Record<
   en: {
     prospectWelcome: (business) =>
       `I am an AIworks demo assistant that answers with ${business}'s public information. How can I help you?`,
-    prospectStatus: 'AI assistant · demo',
+    prospectStatus: 'AI assistant, demo',
     welcome: (business) => `Hi, this is the ${business} assistant. How can I help you?`,
     suggestions: [
       'What products or services do you offer?',

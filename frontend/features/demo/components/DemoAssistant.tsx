@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Container } from '@/shared/components/ui/Container';
 import { ChatIdentity } from '@/shared/components/ui/chat/ChatIdentity';
 import { Conversation, type DemoConversationOptions } from '@/shared/components/ui/chat/Conversation';
 import { DEMO_MAX_CHARS, fetchTenantInfo } from '@/shared/components/ui/chat/api';
@@ -9,6 +8,7 @@ import type { EndedKind } from '@/shared/components/ui/chat/endedReply';
 import { CHAT_COPY, DEMO_COPY } from '@/shared/components/ui/chat/copy';
 import { CONTACT_INFO } from '@/shared/constants';
 import { useTranslation } from '@/shared/hooks/useTranslation';
+import '@/app/chat.css';
 import { demoTenantId, parseDemoHash } from '@/shared/lib/demoSlug';
 import { bookingUrl, buildBookingMessage, buildTakedownMessage, formatExpiry, pickSuggestions, shouldShowBookingBar, shouldShowDisclaimer } from '../lib/demoView';
 import { findSectorDemo, isDemoSector } from '../data/sectorDemos';
@@ -42,7 +42,10 @@ export function DemoAssistant() {
       setView(phaseFromInfo(hash.slug, result));
     };
     void load();
-    const onHashChange = () => setAttempt((n) => n + 1);
+    const onHashChange = () => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      setAttempt((n) => n + 1);
+    };
     window.addEventListener('hashchange', onHashChange);
     return () => {
       controller.abort();
@@ -93,45 +96,37 @@ export function DemoAssistant() {
   const demoOptions: DemoConversationOptions = { maxChars: DEMO_MAX_CHARS, bookingHref, onProgress: handleProgress };
 
   return (
-    <div className={isConversation ? 'lg:pb-32 lg:pt-16' : 'pb-24 pt-12 lg:pb-32 lg:pt-16'}>
+    <div>
       {view.phase === 'loading' && (
-        <Container>
-          <p role="status" className="eyebrow">
-            {t.loading}
-          </p>
-        </Container>
+        <p role="status" className="page demo-notice lede soft">
+          {t.loading}
+        </p>
       )}
 
       {view.phase === 'gallery' && (
-        <Container>
-          <DemoGallery askOwnHref={whatsappHref(t.gallery.askOwnMessage)} locale={locale} />
-        </Container>
+        <DemoGallery askOwnHref={whatsappHref(t.gallery.askOwnMessage)} locale={locale} />
       )}
 
       {(view.phase === 'unavailable' || view.phase === 'error') && (
-        <Container>
-          <DemoNotice
-            kind={view.phase}
-            href={genericHref}
-            locale={locale}
-            onRetry={() => setAttempt((n) => n + 1)}
-          />
-        </Container>
+        <DemoNotice
+          kind={view.phase}
+          href={genericHref}
+          locale={locale}
+          onRetry={() => setAttempt((n) => n + 1)}
+        />
       )}
 
       {conversation && info && heading && (
-        <Container>
-          <div className="lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-16 xl:gap-24">
-            <aside className="hidden lg:sticky lg:top-32 lg:block lg:self-start">
+        <>
+          <div className="demo-talk">
+            <aside className="demo-aside">
               <DemoContextPanel heading={heading} bookingHref={bookingHref} locale={locale} />
             </aside>
 
-            <div className="-mx-5 flex h-[calc(100dvh-var(--header-h))] flex-col sm:-mx-8 lg:mx-0 lg:h-[min(46rem,calc(100dvh-11rem))]">
-              <div className="lg:hidden">
-                <DemoCompactHeader heading={heading} locale={locale} />
-              </div>
-              <div className="flex min-h-0 flex-1 flex-col overflow-hidden border-y border-[var(--regla-arena)] bg-papel lg:rounded-[4px] lg:border">
-                <div className="border-b border-regla px-4 py-3 sm:px-5">
+            <div className="demo-stage">
+              <DemoCompactHeader heading={heading} locale={locale} />
+              <div className="demo-panel">
+                <div className="demo-panel-head">
                   <ChatIdentity name={info.businessName} statusLabel={isSectorExample ? CHAT_COPY[locale].status : DEMO_COPY[locale].prospectStatus} />
                 </div>
                 <Conversation
@@ -151,10 +146,8 @@ export function DemoAssistant() {
               {shouldShowBookingBar(userMessages, endedKind) && <StickyBookingBar href={bookingHref} locale={locale} />}
             </div>
           </div>
-          <div className="-mx-5 sm:-mx-8 lg:mx-0">
-            <DemoBelowFold bookingHref={bookingHref} locale={locale} />
-          </div>
-        </Container>
+          <DemoBelowFold bookingHref={bookingHref} locale={locale} />
+        </>
       )}
     </div>
   );

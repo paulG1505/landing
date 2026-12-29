@@ -1,28 +1,31 @@
 import type { Metadata } from "next";
-import { HeaderOutsideHome } from "@/shared/components/layout/SiteHeader";
+import { SiteHeader } from "@/shared/components/layout/SiteHeader";
 import { Footer } from "@/shared/components/layout/Footer";
 import { ChatLauncher } from "@/shared/components/ui/chat/ChatLauncher";
-import { ClickFlash } from "@/shared/components/ui/flash/ClickFlash";
 import { StructuredData } from "@/shared/components/seo/StructuredData";
-import { StoreRehydrate } from "@/shared/components/providers/StoreRehydrate";
-import { MotionProvider } from "@/shared/components/providers/MotionProvider";
+import { SkipLink } from "@/shared/components/layout/SkipLink";
+import { LocaleSync } from "@/shared/components/providers/LocaleSync";
 import { SITE_URL } from "@/shared/constants/site";
+import { en } from "@/shared/lib/i18n/translations/en";
+
+const DESCRIPTION =
+  "AIworks builds products with AI: a WhatsApp assistant that is ready to use, and custom systems designed around the way your business works.";
 
 export const metadata: Metadata = {
   title: {
-    default: "AIworks",
+    default: en.meta.home,
     template: "%s | AIworks"
   },
-  description: "Su equipo copia datos de un Excel a otro. Construimos el software que hace ese trabajo solo, con revisión humana y registro auditable de cada decisión. Diagnóstico de 15 minutos sin costo.",
+  description: DESCRIPTION,
   keywords: [
-    "automatización de procesos con IA",
-    "conciliación bancaria automática",
-    "automatizar cierre de mes",
-    "lectura automática de documentos",
-    "asistente de atención al cliente con IA",
-    "software con inteligencia artificial Ecuador",
-    "automatización para cooperativas",
-    "consultora de software Quito"
+    "AI product studio",
+    "custom AI software",
+    "WhatsApp AI assistant",
+    "bank reconciliation automation",
+    "invoice data extraction",
+    "productos con inteligencia artificial",
+    "asistente de WhatsApp con IA",
+    "software a medida con IA Ecuador"
   ],
   authors: [{ name: "AIworks", url: SITE_URL }],
   creator: "AIworks",
@@ -34,24 +37,25 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "es_EC",
+    locale: "en_US",
+    alternateLocale: "es_EC",
     url: SITE_URL,
-    title: "AIworks | Automatización de procesos con IA en Quito",
-    description: "Construimos el software que hace el trabajo de digitar, con revisión humana y registro auditable. Diagnóstico de 15 minutos sin costo.",
+    title: en.products.hero.title,
+    description: DESCRIPTION,
     siteName: "AIworks",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "AIworks: software con inteligencia artificial, hecho para el trabajo que su equipo hoy hace a mano. Quito, Ecuador."
+        alt: "AIworks. We build products with AI."
       }
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AIworks | Automatización de procesos con IA en Quito",
-    description: "Construimos el software que hace el trabajo de digitar, con revisión humana y registro auditable. Diagnóstico de 15 minutos sin costo.",
+    title: en.products.hero.title,
+    description: DESCRIPTION,
     images: ["/og-image.png"],
   },
   robots: {
@@ -80,21 +84,13 @@ export default function SiteLayout({
   return (
     <>
       <link rel="dns-prefetch" href="https://wa.me" />
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-[var(--tinta)] focus:px-4 focus:py-2 focus:text-[var(--papel)]"
-      >
-        Saltar al contenido
-      </a>
-      <StoreRehydrate />
+      <LocaleSync />
+      <SkipLink />
       <StructuredData />
-      <MotionProvider>
-        <HeaderOutsideHome />
-        <main id="main">{children}</main>
-        <Footer />
-        <ChatLauncher />
-        <ClickFlash />
-      </MotionProvider>
+      <SiteHeader />
+      <main id="main" className="grow">{children}</main>
+      <Footer />
+      <ChatLauncher />
     </>
   );
 }

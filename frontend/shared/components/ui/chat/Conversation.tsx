@@ -56,7 +56,7 @@ export function Conversation({
   const onProgress = demo?.onProgress;
 
   useEffect(() => {
-    if (autoFocus) fieldRef.current?.focus();
+    if (autoFocus) fieldRef.current?.focus({ preventScroll: true });
   }, [autoFocus]);
 
   useEffect(() => {
@@ -93,7 +93,7 @@ export function Conversation({
         role="log"
         aria-live="polite"
         aria-relevant="additions"
-        className="chat-scroll flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 pb-3 pt-4 sm:px-5"
+        className="chat-log"
       >
         <MessageBubble role="assistant" speaker={copy.assistantRole}>
           {welcome ?? copy.welcome}
@@ -115,7 +115,7 @@ export function Conversation({
             speaker={m.role === 'user' ? copy.userRole : copy.assistantRole}
             footer={
               m.action || m.failed ? (
-                <div className="mt-3 flex flex-col items-start gap-2.5">
+                <div className="chat-extra">
                   {m.action && (
                     <ActionLink
                       href={m.action.url}
@@ -125,11 +125,8 @@ export function Conversation({
                     </ActionLink>
                   )}
                   {m.action?.code && (
-                    <p className="text-[0.8125rem] text-tinta-media">
-                      {copy.code}{' '}
-                      <span className="tabular rounded-[4px] border border-[var(--regla-arena)] px-1.5 py-0.5 text-[0.8125rem] font-medium text-tinta">
-                        {m.action.code}
-                      </span>
+                    <p className="chat-code">
+                      {copy.code} <strong>{m.action.code}</strong>
                     </p>
                   )}
                   {m.failed && (
@@ -137,7 +134,7 @@ export function Conversation({
                       type="button"
                       onClick={() => void handleRetry(m.retryText ?? '')}
                       disabled={sending}
-                      className="min-h-11 cursor-pointer rounded-[4px] border border-[var(--regla-arena)] px-4 text-[0.9375rem] font-medium text-tinta transition-colors duration-150 hover:border-marca hover:text-marca disabled:cursor-default disabled:opacity-60"
+                      className="text-link chat-retry"
                     >
                       {copy.retry}
                     </button>
@@ -161,16 +158,16 @@ export function Conversation({
         )}
       </div>
 
-      <div className="border-t border-regla">
+      <div className="chat-foot">
         {whatsappFallback && (
-          <p className="px-4 pt-3 text-[0.8125rem] text-tinta-media sm:px-5">
+          <p className="chat-whatsapp">
             {copy.preferWhatsapp}{' '}
             <a
               href={whatsappLink(locale)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${copy.preferWhatsapp} ${copy.messageOnWhatsapp} ${newTabNotice(locale)}`}
-              className="link font-medium text-tinta"
+              className="text-link chat-inline-link"
             >
               {copy.messageOnWhatsapp}
             </a>
@@ -191,9 +188,9 @@ export function Conversation({
           busy={sending}
         />
         {showFooter && (
-          <div className="mx-4 mb-4 border-t border-regla pt-3 text-[0.75rem] leading-snug text-tinta-media sm:mx-5">
+          <div className="chat-legal">
             <p>{copy.footerPrices}</p>
-            <p className="mt-0.5 text-tinta">{copy.footerClosing}</p>
+            <p>{copy.footerClosing}</p>
           </div>
         )}
       </div>

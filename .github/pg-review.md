@@ -17,7 +17,7 @@ El repositorio es **público**: lo que entra en un PR, y el reporte, los puede l
 - La lógica pura nueva trae test (`node --test`) que fallaría sin el cambio. Sus imports son
   relativos y con extensión `.ts`; el alias `@/` solo vale en `import type`.
 - Un cambio en el build o en los textos sigue cumpliendo `scripts/verify-landing.sh`: contacto,
-  precios, textos prohibidos, HTML servido en español, RUC solo en `/privacidad`.
+  precios, textos prohibidos, HTML servido en inglés, RUC solo en `/privacidad`.
 
 ## Export estático
 
@@ -48,9 +48,10 @@ El repositorio es **público**: lo que entra en un PR, y el reporte, los puede l
 ## Interfaz
 
 - Accesibilidad: teclado y foco visible, controles con nombre accesible, `alt` correcto, un `h1` por
-  página, contraste de texto ≥ 4,5:1 en tono claro y oscuro, `Escape` y retorno de foco en paneles.
+  página, contraste de texto ≥ 4,5:1, `Escape` y retorno de foco en paneles.
 - Movimiento: respeta `prefers-reduced-motion`, el contenido se ve sin JavaScript y lo que dura más
-  de 5 s se puede pausar. Componentes `m.*`, no `motion.*`.
+  de 5 s se puede pausar. Es CSS, sin librerías; la portada funciona fija
+  (`html.pinned`) y apilada, y con el teclado se llega a los cuatro productos.
 - Responsive: razona el cambio a 320-390 px; sin desbordes horizontales ni anchos fijos, y
   controles táctiles de al menos 44 px.
 - Peticiones: estados de carga, error y límite, timeout, y sin doble envío.

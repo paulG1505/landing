@@ -23,7 +23,7 @@ export function DemoSource({ source, locale, className, inline = false }: Props)
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${host} ${newTabNotice(locale)}`}
-        className="link font-medium text-tinta"
+        className="text-link chat-inline-link"
       >
         {host}
       </a>

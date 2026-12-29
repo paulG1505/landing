@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Wordmark } from '@/shared/components/ui/Wordmark';
 import { PORTAL_URL } from '@/shared/constants/site';
 
 export const metadata: Metadata = {
@@ -11,10 +12,15 @@ export default function ConsolePage() {
     <>
       <meta httpEquiv="refresh" content={`0;url=${PORTAL_URL}`} />
       <script dangerouslySetInnerHTML={{ __html: `location.replace(${JSON.stringify(PORTAL_URL)})` }} />
-      <main id="main" className="mx-auto max-w-md px-4 py-24 text-center">
-        <h1>Abriendo el portal de clientes…</h1>
-        <p className="mt-4">
-          <a className="inline-flex min-h-11 items-center underline" href={PORTAL_URL}>
+      <div className="site-header">
+        <span className="site-brand">
+          <Wordmark />
+        </span>
+      </div>
+      <main id="main" lang="es" className="page flex min-h-[calc(100svh-var(--header-h))] flex-col items-start justify-center gap-6">
+        <h1 className="title title-m">Abriendo el portal de clientes…</h1>
+        <p>
+          <a className="text-link inline-flex min-h-11 items-center" href={PORTAL_URL}>
             Si no se abre, toque aquí para entrar al portal
           </a>
         </p>

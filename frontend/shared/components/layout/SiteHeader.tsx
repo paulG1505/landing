@@ -2,53 +2,42 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { LanguageSelector } from './LanguageSelector';
 import { Wordmark } from '@/shared/components/ui/Wordmark';
 import { PORTAL_URL } from '@/shared/constants/site';
 import { useTranslation } from '@/shared/hooks/useTranslation';
-import { newTabNotice, whatsappTextLink } from '@/shared/lib/whatsapp';
-import { cn } from '@/shared/lib/utils';
 
-const LINK_CLASS = 'text-link inline-flex min-h-11 items-center text-[15px] font-medium';
+const HOME_PATHS = ['/', '/index.html'];
 
-export function SiteHeader({ className }: { className?: string }) {
-  const { t, locale } = useTranslation();
+export function SiteHeader() {
+  const { t } = useTranslation();
+  const isHome = HOME_PATHS.includes(usePathname());
+
+  // Next does nothing when the address already has that hash; the browser scrolls every time.
+  const SectionLink = isHome ? 'a' : Link;
+  // Without the path, a campaign query in the address does not turn the click into a reload.
+  const base = isHome ? '' : '/';
 
   return (
-    <header
-      className={cn(
-        'mx-auto flex h-[var(--header-h)] w-full max-w-[1440px] items-center justify-between gap-6 px-5 min-[901px]:px-16',
-        className,
-      )}
-    >
-      <Link href="/" aria-label={t.header.homeLabel} className="text-[var(--c-texto)] no-underline">
+    <header className="site-header" data-home={isHome || undefined}>
+      <Link href="/" aria-label={t.header.homeLabel} className="site-brand">
         <Wordmark />
       </Link>
-      <nav aria-label={t.header.navLabel} className="flex items-center gap-8">
-        <Link href="/#demo" className={cn(LINK_CLASS, 'text-[var(--c-texto)] max-[900px]:hidden')}>
-          {t.header.nav.demo}
-        </Link>
-        <Link href="/#precios" className={cn(LINK_CLASS, 'text-[var(--c-texto)] max-[900px]:hidden')}>
+      <nav aria-label={t.header.navLabel} className="site-nav">
+        <SectionLink href={`${base}#productos`} className="plain-link site-nav-wide">
+          {t.header.nav.products}
+        </SectionLink>
+        <SectionLink href={`${base}#como`} className="plain-link site-nav-wide">
+          {t.header.nav.howWeWork}
+        </SectionLink>
+        <SectionLink href={`${base}#precios`} className="plain-link site-nav-wide">
           {t.header.nav.pricing}
-        </Link>
-        <a href={PORTAL_URL} className={cn(LINK_CLASS, 'text-[var(--c-texto)] max-[900px]:hidden')}>
+        </SectionLink>
+        <a href={PORTAL_URL} className="plain-link">
           {t.header.signIn}
         </a>
-        <a
-          href={whatsappTextLink(t.header.whatsappMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${t.header.whatsapp} ${newTabNotice(locale)}`}
-          className={cn(LINK_CLASS, 'text-[var(--c-clave)]')}
-        >
-          {t.header.whatsapp}&nbsp;<span aria-hidden="true">↗</span>
-        </a>
       </nav>
+      <LanguageSelector />
     </header>
   );
-}
-
-export function HeaderOutsideHome() {
-  const pathname = usePathname();
-  if (pathname === '/') return null;
-  return <SiteHeader />;
 }

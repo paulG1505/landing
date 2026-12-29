@@ -109,3 +109,31 @@ Decisión de diseño: ADR-011 (`docs/adr/ADR-011-demos-personalizadas-con-enlace
 - Probar en el celular: `cd frontend && npm run dev -- -H 0.0.0.0` y abrir `http://<IP de la Mac>:3000` (`ipconfig getifaddr en0`). El aviso «Cross origin request… allowedDevOrigins» en la terminal es solo advertencia.
 - Probar la demo de la home con el build estático: `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000 npm run build` + `node scripts/mock-chat-api.mjs`. Ese `out/` no debe publicarse a mano (el CI construye el suyo).
 - Grabaciones de pantalla del iPhone (HEVC) no se ven en el navegador de pruebas: `avconvert --source <in> --preset PresetMediumQuality --output <out.mp4>` las pasa a H.264. En esta Mac `swift` falla (`redefinition of module 'SwiftBridging'`) y no hay `ffmpeg`.
+
+## 2026-12-28 — Rediseño v4 (rediseno-landing-v4)
+
+- ⚠ **Turbopack puede recortar texto armado con plantillas concatenadas** (`` `a ${X}` + `b ${Y}` ``): el
+  script del `<head>` salió sin un pedazo en el build, y las pruebas unitarias pasaban. Esos scripts van en
+  una sola plantilla, y `verify-landing.sh` ejecuta el que quedó en `out/index.html`.
+- ⚠ **Next vuelve a escribir `<title>` después de hidratar**, en el idioma en que se sirvió la página.
+  `LocaleSync` lo observa y lo corrige.
+- ⚠ **Una capa con `opacity: 0` sigue recibiendo clics.** Lleva también
+  `pointer-events: none`; si no, tapa los enlaces de abajo. `visibility: hidden` no sirve para los
+  productos fuera de turno: los saca del teclado y del lector de pantalla.
+- ⚠ **`visibility: hidden` en `body` no oculta a un hijo con `visibility: visible`.** La espera del idioma
+  usa `opacity: 0`; con lo otro se veía la portada en inglés antes del español.
+- ⚠ **El script del `<head>` corre una sola vez, en la primera página.** Al llegar al inicio desde otra,
+  `useProductSteps` vuelve a decidir entre versión fija y apilada.
+- ⚠ **`overflow-x: hidden` en `html, body` rompe `position: sticky`.** Va `clip`. Lo mismo pasa al bloquear el
+  scroll con `overflow: hidden` en `body`: con el chat abierto la portada quedaba en blanco. Se bloquea en `html`.
+- ⚠ **La altura de un teléfono real es menor que la del equipo:** un iPhone de 390 × 844 deja unos 664 px
+  con las barras de Safari, y un Android de 360 × 800, unos 640. La portada se mide en `svh` y el e2e
+  comprueba en esas medidas que nada se encime, en los dos idiomas (el español es más largo).
+- ⚠ **El teclado de un teléfono baja el alto de la ventana en algunos navegadores.** Con
+  pantalla táctil o un campo enfocado, la portada solo cambia de versión si también cambió el ancho.
+- ⚠ **`next dev` sirve CSS viejo a ratos.** Para juzgar cómo se ve, construir y usar
+  `node scripts/serve-out.mjs`.
+- Zalando Sans no tiene métricas de reemplazo en Next: el aviso «Failed to find font override values»
+  del build es esperado.
+- El botón del chat está siempre en computadora; a 900 px o menos se esconde sobre lo que lleve
+  `data-hides-launcher` (los productos). No existe en `/demo`. La portada y el pie le dejan 88 px a la derecha.

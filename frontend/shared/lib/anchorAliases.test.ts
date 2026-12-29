@@ -5,13 +5,14 @@ import { resolveAnchor } from './anchorAliases.ts';
 test('retired section anchors point to their new section', () => {
   assert.deepEqual(resolveAnchor('#procesos'), { kind: 'section', id: 'servicios' });
   assert.deepEqual(resolveAnchor('#ejemplos'), { kind: 'section', id: 'servicios' });
-  assert.deepEqual(resolveAnchor('#porque'), { kind: 'section', id: 'demo' });
-  assert.deepEqual(resolveAnchor('#demos'), { kind: 'section', id: 'demo' });
 });
 
 test('retired anchors that became pages point to the page', () => {
   assert.deepEqual(resolveAnchor('#proceso'), { kind: 'page', path: '/como-trabajamos' });
   assert.deepEqual(resolveAnchor('#preguntas'), { kind: 'page', path: '/preguntas' });
+  for (const hash of ['#demo', '#demos', '#porque']) {
+    assert.deepEqual(resolveAnchor(hash), { kind: 'page', path: '/demo' });
+  }
 });
 
 test('current and unknown anchors keep their id', () => {
