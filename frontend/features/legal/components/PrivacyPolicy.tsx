@@ -3,24 +3,36 @@
 import Link from 'next/link';
 import { CONTACT_INFO } from '@/shared/constants';
 import { useTranslation } from '@/shared/hooks/useTranslation';
+import { parseRichText } from '@/shared/lib/richText';
+import { newTabNotice } from '@/shared/lib/whatsapp';
 
 export function PrivacyPolicy() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const p = t.legal.privacy;
 
-  const withEmail = (text: string) => {
-    const [before, after] = text.split('{email}');
-    if (after === undefined) return text;
-    return (
-      <>
-        {before}
-        <a href={`mailto:${CONTACT_INFO.email}`} className="text-link text-tinta">
-          {CONTACT_INFO.email}
+  const withLinks = (text: string) =>
+    parseRichText(text).map((segment, i) => {
+      if (segment.kind === 'text') return segment.text;
+      if (segment.kind === 'email') {
+        return (
+          <a key={i} href={`mailto:${CONTACT_INFO.email}`} className="text-link text-tinta">
+            {CONTACT_INFO.email}
+          </a>
+        );
+      }
+      return (
+        <a
+          key={i}
+          href={segment.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${segment.text} ${newTabNotice(locale)}`}
+          className="text-link text-tinta"
+        >
+          {segment.text}
         </a>
-        {after}
-      </>
-    );
-  };
+      );
+    });
 
   return (
     <article className="page">
@@ -41,7 +53,7 @@ export function PrivacyPolicy() {
             <h2 className="title title-s">{section.title}</h2>
             <div className="page-prose soft">
               {section.paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)}>{withEmail(paragraph)}</p>
+                <p key={paragraph.slice(0, 40)}>{withLinks(paragraph)}</p>
               ))}
             </div>
           </section>

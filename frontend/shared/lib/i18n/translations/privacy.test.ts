@@ -48,3 +48,14 @@ test('both languages say who reads the chat and how long the phone is kept', () 
     assert.match(enText, claim);
   }
 });
+
+test('both languages say how Google handles voice notes', () => {
+  const claims = [/Vertex AI/, /24 (horas|hours)/, /90 (días|days)/, /docs\/data-governance\)/, /abuse-monitoring\)/];
+  for (const { legal } of [es, en]) {
+    const paragraph = legal.privacy.sections
+      .flatMap((s): readonly string[] => s.paragraphs)
+      .find((p) => p.includes('Vertex AI'));
+    assert.ok(paragraph);
+    for (const claim of claims) assert.match(paragraph, claim);
+  }
+});
