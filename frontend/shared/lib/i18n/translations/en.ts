@@ -222,7 +222,7 @@ export const en = {
     back: "Back to home",
     privacy: {
       title: "Privacy policy",
-      updated: "Last updated: December 27, 2026",
+      updated: "Last updated: December 29, 2026",
       intro:
         "This policy explains which personal data AIworks receives through this website, what it is used for, and how you can exercise your rights under Ecuador's Organic Law on Personal Data Protection (LOPDP).",
       sections: [
@@ -258,6 +258,7 @@ export const en = {
           title: "Where it is kept and for how long",
           paragraphs: [
             "Messages stay in the services you chose to contact us through (Meta's WhatsApp or our email provider), which may process data outside Ecuador. Chat messages are processed by our artificial intelligence provider (Anthropic, in the United States), and our sales records live in Notion; neither uses your data for any other purpose. We keep the company and job title in our sales records for as long as the business relationship lasts or until you ask us to delete them. The conversation in this website's chat is deleted within the period stated above. We keep WhatsApp and email messages for as long as the business relationship lasts or until you ask us to delete them.",
+            "If you send us a voice message on WhatsApp, Google (the Vertex AI service of Google Cloud) turns it into text so that our assistant or our team can read it and help you. We do not keep the audio: only the text, for the same period as the rest of your messages. Google does not use the audio or the text to train its models. It may keep them in temporary storage for up to 24 hours and, if its automated checks detect possible abuse, for up to 90 days, with possible review by its staff. This may take place outside Ecuador. If you prefer that Google does not process your voice, please write to us instead of sending a voice message. More information: [Google Cloud, data retention](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance) and [abuse monitoring](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/abuse-monitoring).",
           ],
         },
         {
